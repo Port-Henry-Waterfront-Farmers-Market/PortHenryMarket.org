@@ -36,7 +36,7 @@
         '<div><p class="eyebrow" style="margin:0 0 .2rem">' + (next === fridays[0] ? 'Opening night' : 'Next market Friday') + '</p>' +
         '<h2>' + esc(title) + '</h2>' +
         '<p>🎵 ' + esc(bandLabel(next)) + (next.genre ? ' · ' + esc(next.genre) : '') + ' &nbsp;·&nbsp; ' + esc(S.hours) + '</p></div>' +
-        '<a class="btn btn-primary" href="/calendar">See the full season</a>';
+        '<a class="btn btn-primary" href="' + (S.base || '') + '/calendar">See the full season</a>';
     } else {
       nextEl.innerHTML = '<div><h2>See you next summer!</h2><p>The ' + S.year + ' season has wrapped. Thanks for a great year on the waterfront.</p></div>';
     }
