@@ -1,5 +1,6 @@
 <script>
 window.SEASON = {
+  base: {{ site.baseurl | jsonify }},
   year: {{ site.season.year }},
   published: {{ site.season.schedule_published }},
   hours: {{ site.season.hours | jsonify }},

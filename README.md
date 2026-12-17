@@ -51,6 +51,6 @@ bundle exec jekyll serve
 ## Going live
 
 1. Repo Settings → Pages → Deploy from branch `main`, folder `/ (root)`.
-2. The `CNAME` file sets the custom domain to `www.porthenrymarket.org`.
+2. While testing, the site runs at https://port-henry-waterfront-farmers-market.github.io/PortHenryMarket.org/. To switch to the real domain, set `baseurl: ""` in `_config.yml` and add a `CNAME` file containing `www.porthenrymarket.org`.
 3. At the DNS provider: `www` CNAME → `port-henry-waterfront-farmers-market.github.io`, and apex A records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
 4. Back in Settings → Pages, tick **Enforce HTTPS** once the certificate is issued.

@@ -5,7 +5,9 @@ description: >-
   every Friday 5 to 8 PM from Father's Day weekend to Labor Day weekend at
   Bridgeview Harbour Marina in Port Henry, NY.
 url: https://www.porthenrymarket.org
-baseurl: ""
+# While testing on github.io, baseurl is the repo name. When switching the
+# domain over, set baseurl to "" and add a CNAME file containing www.porthenrymarket.org
+baseurl: "/PortHenryMarket.org"
 timezone: America/New_York
 markdown: kramdown
 permalink: pretty

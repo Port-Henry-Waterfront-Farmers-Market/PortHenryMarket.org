@@ -15,7 +15,7 @@ slug: home
       <li>🎟️ Free to attend</li>
     </ul>
     <div class="btn-row">
-      <a class="btn btn-primary" href="/calendar">See the {{ site.season.year }} calendar</a>
+      <a class="btn btn-primary" href="{{ '/calendar' | relative_url }}">See the {{ site.season.year }} calendar</a>
       <a class="btn btn-ghost" href="{{ site.location.maps_url }}" rel="noopener">Get directions</a>
     </div>
    </div>
@@ -50,7 +50,7 @@ slug: home
           <li>Local art, crafts and handmade goods</li>
           <li>Food trucks, drinks and the Dockside Cafe</li>
         </ul>
-        <div class="btn-row"><a class="btn btn-outline" href="/vendors">Meet the vendors</a> <a class="btn btn-outline" href="/about">Market info</a></div>
+        <div class="btn-row"><a class="btn btn-outline" href="{{ '/vendors' | relative_url }}">Meet the vendors</a> <a class="btn btn-outline" href="{{ '/about' | relative_url }}">Market info</a></div>
       </div>
       <div class="pillar music">
         <div class="icon" aria-hidden="true">🎸</div>
@@ -62,7 +62,7 @@ slug: home
           <li>Bring a chair or blanket</li>
           <li>Family friendly, and dogs welcome on a leash</li>
         </ul>
-        <div class="btn-row"><a class="btn btn-outline" href="/concerts">See the lineup</a> <a class="btn btn-outline" href="/band-sign-up">Play the market</a></div>
+        <div class="btn-row"><a class="btn btn-outline" href="{{ '/concerts' | relative_url }}">See the lineup</a> <a class="btn btn-outline" href="{{ '/band-sign-up' | relative_url }}">Play the market</a></div>
       </div>
     </div>
   </div>
@@ -77,7 +77,7 @@ slug: home
     </div>
     <div class="cards five">
       {% for ev in site.data.events %}
-      <a class="card" href="/events#{{ ev.id }}">
+      <a class="card" href="{{ '/events' | relative_url }}#{{ ev.id }}">
         <div class="emoji" aria-hidden="true">{{ ev.icon }}</div>
         {% if ev.dates_tba %}<span class="tag tba">Dates coming soon</span>{% else %}{% for f in site.data.season %}{% if f.events contains ev.id %}<span class="tag">{{ f.date | date: '%B %-d' }}</span>{% endif %}{% endfor %}{% endif %}
         <h3>{{ ev.name }}</h3>
@@ -94,7 +94,7 @@ slug: home
       <p class="eyebrow">Coming up</p>
       <h2>On the waterfront soon</h2>
       <div class="upcoming" data-upcoming="4"></div>
-      <p style="margin-top:1.4rem"><a class="btn btn-primary" href="/calendar">Full season calendar</a></p>
+      <p style="margin-top:1.4rem"><a class="btn btn-primary" href="{{ '/calendar' | relative_url }}">Full season calendar</a></p>
     </div>
     <div class="info-box">
       <h3>Plan your visit</h3>
@@ -102,7 +102,7 @@ slug: home
         <div><dt>When</dt><dd>Fridays, {{ site.season.hours }}<br>{{ site.season.first_friday_label }} – {{ site.season.last_friday_label }}, {{ site.season.year }}</dd></div>
         <div><dt>Where</dt><dd>{{ site.location.name }}<br>{{ site.location.street }}, {{ site.location.city }}, {{ site.location.state }} {{ site.location.zip }}</dd></div>
         <div><dt>Cost</dt><dd>Free to attend.</dd></div>
-        <div><dt>Dogs</dt><dd>Welcome on a short leash. <a href="/dog-policy">Read the dog policy</a></dd></div>
+        <div><dt>Dogs</dt><dd>Welcome on a short leash. <a href="{{ '/dog-policy' | relative_url }}">Read the dog policy</a></dd></div>
       </dl>
       <p style="margin:1.4rem 0 0"><a class="btn btn-outline" href="{{ site.location.maps_url }}" rel="noopener">Directions</a></p>
     </div>
@@ -116,9 +116,9 @@ slug: home
       <h2>Be part of the market</h2>
     </div>
     <div class="cards">
-      <a class="card" href="/vendor"><div class="emoji" aria-hidden="true">🧺</div><h3>Become a vendor</h3><p>Farmers, makers and food producers: apply for a weekly or full-season spot.</p><span class="more">Vendor info →</span></a>
-      <a class="card" href="/band-sign-up"><div class="emoji" aria-hidden="true">🎤</div><h3>Play a Friday</h3><p>Bands and musicians: {{ site.season.year }} applications for the concert series are open.</p><span class="more">Musician sign up →</span></a>
-      <a class="card" href="/volunteer"><div class="emoji" aria-hidden="true">🙌</div><h3>Volunteer</h3><p>The market is run 100% by volunteers. Lend a hand with setup, marketing or event nights.</p><span class="more">Join the crew →</span></a>
+      <a class="card" href="{{ '/vendor' | relative_url }}"><div class="emoji" aria-hidden="true">🧺</div><h3>Become a vendor</h3><p>Farmers, makers and food producers: apply for a weekly or full-season spot.</p><span class="more">Vendor info →</span></a>
+      <a class="card" href="{{ '/band-sign-up' | relative_url }}"><div class="emoji" aria-hidden="true">🎤</div><h3>Play a Friday</h3><p>Bands and musicians: {{ site.season.year }} applications for the concert series are open.</p><span class="more">Musician sign up →</span></a>
+      <a class="card" href="{{ '/volunteer' | relative_url }}"><div class="emoji" aria-hidden="true">🙌</div><h3>Volunteer</h3><p>The market is run 100% by volunteers. Lend a hand with setup, marketing or event nights.</p><span class="more">Join the crew →</span></a>
       <a class="card" href="mailto:{{ site.contact_email }}?subject=Sponsoring%20the%20Port%20Henry%20Market"><div class="emoji" aria-hidden="true">🤝</div><h3>Sponsor a night</h3><p>Local businesses help keep the music free. Ask us about sponsoring a Friday concert.</p><span class="more">Get in touch →</span></a>
     </div>
   </div>

@@ -12,7 +12,7 @@ description: About the Port Henry Waterfront Farmers' Market. Dates, hours, loca
     <div class="prose">
       <h2>Local food, right on the lake</h2>
       <p>The Port Henry Waterfront Farmers' Market is an open-air seasonal market held every Friday evening from Father's Day weekend through Labor Day weekend at <a href="{{ site.links.marina }}" rel="noopener">{{ site.location.name }}</a> in Port Henry, New York.</p>
-      <p>We connect our community with local producers, promote sustainable local agriculture, and give small farms and makers a place to grow. Every week brings a free concert from our <a href="/concerts">Summer Concert Series</a>, and some weeks bring <a href="/events">special events</a> like car shows and cook-offs.</p>
+      <p>We connect our community with local producers, promote sustainable local agriculture, and give small farms and makers a place to grow. Every week brings a free concert from our <a href="{{ '/concerts' | relative_url }}">Summer Concert Series</a>, and some weeks bring <a href="{{ '/events' | relative_url }}">special events</a> like car shows and cook-offs.</p>
       <p>The market is presented by the <a href="{{ site.links.chamber }}" rel="noopener">Moriah Chamber of Commerce</a> in partnership with the <a href="{{ site.links.town }}" rel="noopener">Town of Moriah</a>, hosted by {{ site.location.name }}, and run entirely by volunteers.</p>
       <h3>Where to find us</h3>
       <p>A map of the market layout is available <a href="{{ site.location.layout_map_url }}" rel="noopener">here</a>.</p>
@@ -25,7 +25,7 @@ description: About the Port Henry Waterfront Farmers' Market. Dates, hours, loca
         <div><dt>Location</dt><dd>{{ site.location.name }}<br>{{ site.location.street }}<br>{{ site.location.city }}, {{ site.location.state }} {{ site.location.zip }}</dd></div>
         <div><dt>Contact</dt><dd><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></dd></div>
       </dl>
-      <p style="margin:1.4rem 0 0" class="btn-row"><a class="btn btn-primary" href="{{ site.location.maps_url }}" rel="noopener">Directions</a><a class="btn btn-outline" href="/calendar">Calendar</a></p>
+      <p style="margin:1.4rem 0 0" class="btn-row"><a class="btn btn-primary" href="{{ site.location.maps_url }}" rel="noopener">Directions</a><a class="btn btn-outline" href="{{ '/calendar' | relative_url }}">Calendar</a></p>
     </div>
   </div>
 </section>
