@@ -1,12 +1,27 @@
 ---
 layout: default
 ---
-<section class="page-hero {{ page.hero_class }}">
-  <div class="wrap">
-    {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
-    <h1>{{ page.title }}</h1>
-    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+<section class="page-hero tone-{{ page.tone | default: 'lake' }}{% if page.photo %} has-media{% endif %}{% if page.compact %} compact{% endif %}">
+  <div class="wrap page-hero-grid">
+    <div class="page-hero-copy">
+      {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+      <h1>{{ page.heading | default: page.title }}</h1>
+      {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+      {% if page.hero_cta %}
+      <div class="btn-row">
+        {% for c in page.hero_cta %}
+        {%- if c.link -%}{%- assign c_url = site.links[c.link] | default: site.location[c.link] -%}
+        {%- elsif c.url contains '://' or c.url contains 'mailto:' -%}{%- assign c_url = c.url -%}
+        {%- else -%}{%- assign c_first = c.url | slice: 0 -%}{%- if c_first == '#' -%}{%- assign c_url = c.url -%}{%- else -%}{%- assign c_url = c.url | relative_url -%}{%- endif -%}{%- endif -%}
+        <a class="btn {{ c.style | default: 'btn-primary' }}" href="{{ c_url }}"{% if c.link or c.url contains '://' %} rel="noopener"{% endif %}>{{ c.title }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if page.hero_note %}<p class="hero-note">{{ page.hero_note }}</p>{% endif %}
+    </div>
+    {% if page.photo %}
+    <div class="page-hero-media">{% include photo.html slot=page.photo art=page.art class="arch" eager=true %}</div>
+    {% endif %}
   </div>
-  {% include wave.html %}
 </section>
 {{ content }}

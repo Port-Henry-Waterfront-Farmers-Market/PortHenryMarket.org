@@ -1,42 +1,143 @@
 ---
 layout: page
 title: Become a Vendor
+heading: "Sell where Friday night <em>happens</em>"
 permalink: /vendor
-hero_class: market
-eyebrow: "2027 Vendor Applications"
-lede: Meet new customers, grow your brand, and be part of a great Friday night on the waterfront.
-description: Apply to be a vendor at the Port Henry Waterfront Farmers' Market. Fees, how to apply, and vendor resources.
+tone: market
+photo: vendors
+art: market
+eyebrow: "2027 vendor applications are open"
+lede: Farmers, food producers, bakers and makers, bring your goods to Port Henry's waterfront. A dinner-time crowd, a free concert that keeps people around, and low, simple fees.
+description: Apply to be a vendor at the Port Henry Waterfront Farmers' Market. Why sell here, fees, how to apply on Manage My Market, and vendor FAQ.
+hero_cta:
+  - title: Apply on Manage My Market
+    link: vendor_signup
+    style: btn-primary btn-lg
+  - title: See fees
+    url: "#fees"
+    style: btn-outline btn-lg
+hero_note: "$15 application fee, charged only if you're approved."
 ---
 <section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Why sell at Port Henry</p>
+      <h2>Good customers, good company, <em>good view.</em></h2>
+    </div>
+    <div class="benefits">
+      <div class="benefit">{% include icon.html name="clock" %}<h3>An evening market</h3><p>Fridays 5 to 8 PM, when people are off work and shopping for dinner and the weekend ahead.</p></div>
+      <div class="benefit">{% include icon.html name="guitar" %}<h3>Music keeps them here</h3><p>A free concert runs the whole market, so shoppers settle in, linger and come back for one more thing.</p></div>
+      <div class="benefit">{% include icon.html name="sun" %}<h3>A beautiful waterfront spot</h3><p>Right on Lake Champlain at {{ site.location.name }}, drawing locals, summer visitors and boaters.</p></div>
+      <div class="benefit">{% include icon.html name="sparkle" %}<h3>Special event nights</h3><p>Car shows, the Michigan Sauce Cook-Off and holiday weekends give shoppers extra reasons to come down.</p></div>
+      <div class="benefit">{% include icon.html name="megaphone" %}<h3>We promote the market</h3><p>Social media, this website, signage and advertising, and your products listed on Manage My Market.</p></div>
+      <div class="benefit">{% include icon.html name="hands" %}<h3>Run by neighbors</h3><p>100% volunteer-run. Every dollar of vendor fees goes back into market services and live music.</p></div>
+    </div>
+    {% assign quotes = site.data.testimonials | where: 'audience', 'vendor' %}
+    {% if quotes.size > 0 %}
+    <div class="quotes">
+      {% for q in quotes limit: 3 %}<figure class="quote"><blockquote>“{{ q.quote }}”</blockquote><figcaption><strong>{{ q.name }}</strong>{% if q.role %}, {{ q.role }}{% endif %}</figcaption></figure>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="tint-sand" id="fees">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Simple, low fees</p>
+      <h2>Come every week, or just when you can</h2>
+      <p class="lede">Pick weekly or the full season. That's it.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price">
+        <p class="price-name">Application</p>
+        <p class="price-amt">$15</p>
+        <p class="price-desc">One-time, billed <strong>only after you're approved</strong>. Withdraw or aren't approved? You aren't charged.</p>
+      </div>
+      <div class="price">
+        <p class="price-name">Weekly</p>
+        <p class="price-amt">$10<small> /Friday</small></p>
+        <p class="price-desc">Pay for the Fridays you attend. Great for seasonal crops and first-timers.</p>
+      </div>
+      <div class="price featured">
+        <span class="price-flag">Best value</span>
+        <p class="price-name">Full season</p>
+        <p class="price-amt">$100</p>
+        <p class="price-desc">All {{ site.data.season.size }} Fridays, {{ site.season.first_friday_label }} – {{ site.season.last_friday_label }}. That's $20 less than paying weekly.</p>
+      </div>
+    </div>
+    <p class="fine">100% of fees go to market services: restrooms, this website, Manage My Market, advertising, signage and live entertainment.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How to apply</p>
+      <h2>Three steps to your first Friday</h2>
+    </div>
+    <ol class="steps">
+      <li><strong>Create your free Manage My Market profile</strong><span>Already have one from another market? Just log in. New accounts take about 10 to 30 minutes depending on how many products you sell, and you can reuse it every year.</span></li>
+      <li><strong>Apply to Port Henry</strong><span>Choose weekly or full season and list your products. Listings help shoppers find you and support the NY Farmers' Market Nutrition Program (FMNP).</span></li>
+      <li><strong>Get approved</strong><span>Market volunteers review your application. The $15 application fee is billed only once you're approved.</span></li>
+    </ol>
+    <div class="btn-row" style="justify-content:center;margin-top:2rem">
+      <a class="btn btn-primary btn-lg" href="{{ site.links.vendor_signup }}" rel="noopener">Apply on Manage My Market</a>
+      <a class="btn btn-link" href="mailto:{{ site.contact_email }}?subject=Vendor%20question">Questions? Email the market</a>
+    </div>
+  </div>
+</section>
+
+<section class="tint-lake">
   <div class="wrap split">
-    <div class="prose">
-      <h2>How to apply</h2>
-      <p>We use <a href="https://www.managemymarket.com/" rel="noopener">Manage My Market</a> for all vendor applications, listings and payments. It's used by farmers markets across New York and the country, and lets you update your business information without calling or emailing a market manager.</p>
-      <ul class="checklist">
-        <li><strong>Already have a Manage My Market account?</strong> Log in and apply using your saved information.</li>
-        <li><strong>New to Manage My Market?</strong> Set up a free vendor account once. It takes about 10 to 30 minutes depending on how many products you sell, and you can reuse it every year and for other markets.</li>
-        <li>Listing your products lets us show shoppers what's available and supports the New York State Farmers' Market Nutrition Program (FMNP).</li>
-      </ul>
-      <p><a class="btn btn-primary" href="{{ site.links.vendor_signup }}" rel="noopener">Apply on Manage My Market</a></p>
-      <h2>Vendor resources</h2>
-      <p>Vendors are responsible for following all federal, state and local rules for their products.</p>
-      <ul>
-        <li><a href="http://www.nyfarmersmarket.com/resources/" rel="noopener">Farmers Market Federation of New York</a></li>
-        <li><a href="https://essexcountyny.gov/Health/" rel="noopener">Essex County Health Department</a></li>
-        <li><a href="https://agriculture.ny.gov/" rel="noopener">New York State Department of Agriculture and Markets</a></li>
-        <li><a href="https://www.tax.ny.gov/" rel="noopener">New York State Department of Taxation and Finance</a></li>
-        <li><a href="https://www.usda.gov/" rel="noopener">U.S. Department of Agriculture</a></li>
+    <div>
+      <p class="eyebrow">Who we're looking for</p>
+      <h2>Producers first</h2>
+      <p class="lede">We're a producer-focused market: we want the people who grow, raise, bake and make what they sell. We especially welcome:</p>
+      <ul class="cats" style="margin-top:1.4rem">
+        <li>Produce</li><li>Meat &amp; eggs</li><li>Baked goods</li><li>Prepared food</li><li>Drinks</li><li>Crafts &amp; art</li>
       </ul>
     </div>
     <div class="info-box">
-      <h3>Vendor fees</h3>
-      <dl>
-        <div><dt>Application fee</dt><dd>$15, billed only after you're approved. If you withdraw or aren't approved, you aren't charged.</dd></div>
-        <div><dt>Weekly</dt><dd>$10 per Friday</dd></div>
-        <div><dt>Full season</dt><dd>$100 for all {{ site.data.season.size }} Fridays</dd></div>
-      </dl>
-      <p style="margin-top:1.2rem;color:var(--muted);font-size:.95rem">100% of fees go to market services: restrooms, this website, Manage My Market, advertising, signage and live entertainment.</p>
-      <p style="margin:0">Questions? <a href="mailto:{{ site.contact_email }}?subject=Vendor%20question">Email the market</a></p>
+      <h3>Vendor resources</h3>
+      <p>Vendors are responsible for following all federal, state and local rules for their products.</p>
+      <ul class="footer-links" style="gap:.6rem">
+        <li><a href="http://www.nyfarmersmarket.com/resources/" rel="noopener">Farmers Market Federation of New York</a></li>
+        <li><a href="https://essexcountyny.gov/Health/" rel="noopener">Essex County Health Department</a></li>
+        <li><a href="https://agriculture.ny.gov/" rel="noopener">NYS Department of Agriculture and Markets</a></li>
+        <li><a href="https://www.tax.ny.gov/" rel="noopener">NYS Department of Taxation and Finance</a></li>
+        <li><a href="https://www.usda.gov/" rel="noopener">U.S. Department of Agriculture</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Vendor FAQ</p>
+      <h2>Good questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Do I pay anything if I'm not approved?</summary><div><p>No. The $15 application fee is billed only after you're approved. If you withdraw or aren't approved, you aren't charged.</p></div></details>
+      <details><summary>Can I come only some weeks?</summary><div><p>Yes. Weekly vendors pay $10 for each Friday they attend. If you plan to come most weeks, the $100 full-season option covers all {{ site.data.season.size }} Fridays.</p></div></details>
+      <details><summary>What is Manage My Market, and does it cost anything?</summary><div><p><a href="https://www.managemymarket.com/" rel="noopener">Manage My Market</a> is the system we use for all vendor applications, listings and payments. It's used by farmers markets across New York and the country. Setting up a vendor account is free, and you can update your business info any time without calling or emailing a market manager.</p></div></details>
+      <details><summary>Where does my fee go?</summary><div><p>The market is run 100% by volunteers, so every dollar goes to market services: restrooms, this website, Manage My Market, advertising, signage and live entertainment.</p></div></details>
+      <details><summary>When and where is the market?</summary><div><p>Every Friday, {{ site.season.hours }}, from {{ site.season.first_friday_label }} to {{ site.season.last_friday_label }}, {{ site.season.year }}, at {{ site.location.name }}, {{ site.location.street }}, {{ site.location.city }}, {{ site.location.state }}. See the <a href="{{ '/calendar' | relative_url }}">season calendar</a> for special event nights.</p></div></details>
+      <details><summary>Why do you ask me to list my products?</summary><div><p>Your product listings let us show shoppers what's available at the market, and they support the New York State Farmers' Market Nutrition Program (FMNP).</p></div></details>
+      <details><summary>I have another question.</summary><div><p>Email us at <a href="mailto:{{ site.contact_email }}?subject=Vendor%20question">{{ site.contact_email }}</a> and a volunteer will get back to you.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Save your spot for {{ site.season.year }}</h2>
+        <p>Apply now on Manage My Market. Nothing to pay unless you're approved.</p>
+      </div>
+      <a class="btn btn-gold btn-lg" href="{{ site.links.vendor_signup }}" rel="noopener">Apply now</a>
     </div>
   </div>
 </section>

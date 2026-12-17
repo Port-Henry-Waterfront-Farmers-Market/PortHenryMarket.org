@@ -1,10 +1,12 @@
 ---
 layout: page
 title: Market Vendors
+heading: "Meet the <em>makers</em>"
 permalink: /vendors
-hero_class: market
+tone: market
+photo: market
 eyebrow: Producers · Farmers · Makers · Crafters
-lede: Meet the people who grow, raise, bake and make what you'll find at the market.
+lede: The people who grow, raise, bake and make what you'll find at the market, every Friday on the waterfront.
 description: Vendors at the Port Henry Waterfront Farmers' Market.
 ---
 <section>
@@ -12,24 +14,32 @@ description: Vendors at the Port Henry Waterfront Farmers' Market.
     {% if site.data.vendors.size > 0 %}
     {% assign groups = site.data.vendors | group_by: 'category' %}
     {% for g in groups %}
-    <h2>{{ g.name }}</h2>
-    <div class="cards" style="margin-bottom:2.5rem">
-      {% for v in g.items %}
-      <div class="card">
-        <h3>{{ v.name }}</h3>
-        {% if v.town %}<span class="tag">{{ v.town }}</span>{% endif %}
-        <p>{{ v.description }}</p>
-        {% if v.url %}<a class="more" href="{{ v.url }}" rel="noopener">Visit website →</a>{% endif %}
+    <div class="vendor-group">
+      <h2>{{ g.name }}</h2>
+      <div class="cards">
+        {% for v in g.items %}
+        <div class="card">
+          <h3>{{ v.name }}</h3>
+          {% if v.town %}<span class="tag">{{ v.town }}</span>{% endif %}
+          <p>{{ v.description }}</p>
+          {% if v.url %}<a class="more" href="{{ v.url }}" rel="noopener">Visit website →</a>{% endif %}
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
     </div>
     {% endfor %}
     {% else %}
-    <div class="notice"><strong>The {{ site.season.year }} vendor list is coming soon.</strong> Vendor applications are open now, and we'll list this season's farms and makers here as they're approved.</div>
+    <div class="empty-state">
+      <p class="eyebrow">{{ site.season.year }} vendors</p>
+      <h2>This season's vendor list is on its way</h2>
+      <p class="lede" style="margin-inline:auto">Vendor applications are open now, and we'll list this season's farms and makers here as they're approved. Expect a mix of:</p>
+      <ul class="cats"><li>Produce</li><li>Meat &amp; eggs</li><li>Baked goods</li><li>Prepared food</li><li>Drinks</li><li>Crafts &amp; art</li></ul>
+      <div class="btn-row"><a class="btn btn-navy" href="{{ '/calendar' | relative_url }}">See the season calendar</a></div>
+    </div>
     {% endif %}
-    <div class="cta-band" style="margin-top:2rem">
-      <div><h2>Want to sell at the market?</h2><p>Weekly and full-season spots for farmers, food producers and makers.</p></div>
-      <a class="btn btn-light" href="{{ '/vendor' | relative_url }}">Become a vendor</a>
+    <div class="cta-band" style="margin-top:3rem">
+      <div><h2>Grow it, bake it or make it?</h2><p>Weekly and full-season spots for farmers, food producers and makers. $10 a Friday, and nothing to pay unless you're approved.</p></div>
+      <a class="btn btn-gold btn-lg" href="{{ '/vendor' | relative_url }}">Become a vendor</a>
     </div>
   </div>
 </section>

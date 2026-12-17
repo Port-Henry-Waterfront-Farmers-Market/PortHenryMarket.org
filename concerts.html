@@ -1,21 +1,32 @@
 ---
 layout: page
 title: Summer Concert Series
+heading: "Free live music, <em>every Friday</em>"
 permalink: /concerts
-hero_class: concert
-eyebrow: Free live music · Fridays 5–8 PM
-lede: Twelve Friday nights of live music on our lakeside stage, right in the middle of the market.
+tone: stage
+photo: stage
+art: stage
+eyebrow: "Summer Concert Series · 5–8 PM"
+lede: Twelve Friday nights of live music on our covered lakeside stage, right in the middle of the market. Bring a chair, grab dinner, and settle in.
 description: The Port Henry Summer Concert Series. Free live music every Friday, 5 to 8 PM, at Bridgeview Harbour Marina on Lake Champlain.
+hero_cta:
+  - title: See who's playing
+    url: "#lineup"
+    style: btn-gold btn-lg
+  - title: Add to my calendar
+    url: /calendar.ics
+    style: btn-ghost btn-lg
 ---
 <section>
   <div class="wrap split">
     <div class="prose">
-      <h2>Music on the waterfront</h2>
-      <p>Every market Friday, a band takes the covered stage at {{ site.location.name }} while the sun sets over Lake Champlain. Shop the market, grab dinner from the food trucks, and settle in for an evening of free live music with your neighbors.</p>
+      <p class="eyebrow">Music on the waterfront</p>
+      <h2>Shop, eat, then pull up a chair</h2>
+      <p>Every market Friday, a band takes the covered stage at {{ site.location.name }} as the evening settles over Lake Champlain. Shop the market, grab dinner from the food trucks, and enjoy free live music with your neighbors.</p>
       <p>We book a mix of sounds across the season, from bluegrass and folk to blues, jazz and rock, with a focus on full bands from the Adirondacks, the North Country and Vermont.</p>
       <div class="stat-row">
-        <div class="stat"><strong>12</strong><span>Friday shows</span></div>
-        <div class="stat"><strong>3 hrs</strong><span>of music each week</span></div>
+        <div class="stat"><strong>{{ site.data.season.size }}</strong><span>Friday shows</span></div>
+        <div class="stat"><strong>3 hrs</strong><span>of music a week</span></div>
         <div class="stat"><strong>$0</strong><span>to attend</span></div>
       </div>
       <h3>Bring</h3>
@@ -26,23 +37,25 @@ description: The Port Henry Summer Concert Series. Free live music every Friday,
       </ul>
     </div>
     <div class="info-box">
-      <h3>Concert series support</h3>
+      <h3>Who keeps the music free</h3>
       <p>The concert series is funded by the <a href="{{ site.links.town }}" rel="noopener">Town of Moriah</a>, along with donations and sponsorships from area businesses and vendors. Every band is paid for their performance.</p>
-      <p>Want your business's name on a Friday night? <a href="mailto:{{ site.contact_email }}?subject=Concert%20sponsorship">Ask about sponsoring a concert</a>.</p>
-      <hr style="border:0;border-top:1px solid #eee;margin:1.4rem 0">
+      <a class="btn btn-outline btn-block" href="mailto:{{ site.contact_email }}?subject=Concert%20sponsorship">Sponsor a Friday concert</a>
+      <hr style="border:0;border-top:1px solid rgba(43,59,79,.12);margin:1.6rem 0">
       <h3>Are you a musician?</h3>
-      <p>{{ site.season.year }} band applications are open.</p>
-      <a class="btn btn-primary" href="{{ '/band-sign-up' | relative_url }}">Apply to play</a>
+      <p>{{ site.season.year }} band applications are open. Paid Friday evening slots on the lakeside stage.</p>
+      <a class="btn btn-primary btn-block" href="{{ '/band-sign-up' | relative_url }}">Apply to play</a>
     </div>
   </div>
 </section>
-<section class="alt">
+<section class="tint-sand" id="lineup">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">{{ site.season.year }} lineup</p>
       <h2>Who's playing</h2>
-      {% unless site.season.schedule_published %}<p class="lede">Bands are being booked now. Check back in the spring for the full lineup, or follow us on <a href="https://www.facebook.com/PortHenryMarket">Facebook</a> for announcements.</p>{% endunless %}
+      {% unless site.season.schedule_published %}<p class="lede">Bands are being booked now. The full lineup goes up in late April or May. Follow us on <a href="https://www.facebook.com/PortHenryMarket" rel="noopener">Facebook</a> for announcements.</p>{% endunless %}
     </div>
     <div class="upcoming" data-upcoming="12"></div>
+    <p style="text-align:center;margin-top:2rem"><a class="btn btn-navy" href="{{ '/calendar' | relative_url }}">Open the season calendar</a></p>
   </div>
 </section>
+{% include partners.html %}

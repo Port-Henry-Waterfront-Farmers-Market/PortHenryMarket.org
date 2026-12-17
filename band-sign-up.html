@@ -1,62 +1,130 @@
 ---
 layout: page
 title: Play the Summer Concert Series
+heading: "Play a Friday night <em>on the lake</em>"
 permalink: /band-sign-up
-hero_class: concert
-eyebrow: "2027 Band Applications Are Open"
-lede: Beautiful sunsets, farm-fresh food, a lakeside stage and an audience ready for your music.
-description: Musician and band sign up for the 2027 Port Henry Summer Concert Series. Paid Friday evening slots on Lake Champlain.
+tone: stage
+photo: band
+art: stage
+eyebrow: "2027 band applications are open"
+lede: A paid gig on a covered lakeside stage, a crowd that came out for the evening, and golden-hour light on Lake Champlain. We book full bands from the Adirondacks, the North Country and Vermont.
+description: Musician and band sign up for the 2027 Port Henry Summer Concert Series. Paid Friday evening slots on a lakeside stage on Lake Champlain.
+hero_cta:
+  - title: Apply to play
+    url: "#apply"
+    style: btn-gold btn-lg
+  - title: How it works
+    url: "#how"
+    style: btn-ghost btn-lg
+hero_note: "Every band is paid. Lineup published in late April or May."
 ---
 <section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Why play Port Henry</p>
+      <h2>Your music, our waterfront, <em>their Friday night.</em></h2>
+    </div>
+    <div class="benefits">
+      <div class="benefit">{% include icon.html name="dollar" %}<h3>It's a paid gig</h3><p>Every band is paid, funded by the Town of Moriah with support from area businesses and vendors.</p></div>
+      <div class="benefit">{% include icon.html name="users" %}<h3>A built-in crowd</h3><p>Locals, summer visitors and boaters who come out every Friday to shop, eat and listen.</p></div>
+      <div class="benefit">{% include icon.html name="megaphone" %}<h3>We promote your night</h3><p>Your show goes on our calendar and gets promoted on social media, in the news, on radio and on the web.</p></div>
+      <div class="benefit">{% include icon.html name="calendar" %}<h3>Pick your weeks</h3><p>{{ site.data.season.size }} Friday slots, {{ site.season.first_friday_label }} – {{ site.season.last_friday_label }}. Tell us which dates work for you.</p></div>
+      <div class="benefit">{% include icon.html name="sun" %}<h3>The view from the stage</h3><p>Play right on the shore of Lake Champlain at {{ site.location.name }}, as the evening light settles over the water.</p></div>
+      <div class="benefit">{% include icon.html name="heart" %}<h3>Meet other musicians</h3><p>The waterfront stage is a great way to reach new fans and connect with the local music scene.</p></div>
+    </div>
+    {% assign quotes = site.data.testimonials | where: 'audience', 'band' %}
+    {% if quotes.size > 0 %}
+    <div class="quotes">
+      {% for q in quotes limit: 3 %}<figure class="quote"><blockquote>“{{ q.quote }}”</blockquote><figcaption><strong>{{ q.name }}</strong>{% if q.role %}, {{ q.role }}{% endif %}</figcaption></figure>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="tint-navy waves-bg" style="--wave-color: rgba(101,159,182,.1)">
+  <div class="wrap">
+    <div class="section-head on-dark">
+      <p class="eyebrow">We provide</p>
+      <h2>Show up, plug in, play</h2>
+    </div>
+    <div class="provide">
+      <div>{% include icon.html name="stage" %}<p><strong>A real stage</strong><span>10' x 24' elevated stage with stairs and a canvas roof, provided by {{ site.location.name }}.</span></p></div>
+      <div>{% include icon.html name="light" %}<p><strong>Lighting</strong><span>Warm white string lights plus LED wash lights.</span></p></div>
+      <div>{% include icon.html name="megaphone" %}<p><strong>Marketing</strong><span>Social media, news, radio and web promotion for the series.</span></p></div>
+      <div>{% include icon.html name="users" %}<p><strong>An audience</strong><span>Local and regional shoppers, vendors and visitors.</span></p></div>
+      <div>{% include icon.html name="flame" %}<p><strong>Dinner nearby</strong><span>Food trucks, drinks and the Dockside Cafe on site.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>From application to encore</h2>
+    </div>
+    <ol class="steps">
+      <li><strong>Fill out the form</strong><span>Tell us your genre, preferred dates and any requirements.</span></li>
+      <li><strong>We review</strong><span>We reach out if we need more details.</span></li>
+      <li><strong>Get scheduled</strong><span>We offer available dates and confirm details by email.</span></li>
+      <li><strong>Lineup goes live</strong><span>The full schedule is published in late April or May, and we start promoting your night.</span></li>
+      <li><strong>Play!</strong><span>Show up, set up, play and have a great time.</span></li>
+    </ol>
+    <div class="btn-row" style="justify-content:center;margin-top:2rem">
+      <a class="btn btn-primary btn-lg" href="#apply">Apply to play</a>
+      <a class="btn btn-link" href="mailto:{{ site.contact_email }}?subject=Band%20question">Questions? Email us</a>
+    </div>
+  </div>
+</section>
+
+<section class="tint-sand">
   <div class="wrap split">
     <div class="prose">
-      <h2>Why play Port Henry?</h2>
-      <ul class="checklist">
-        <li><strong>A great crowd.</strong> Locals, summer visitors and boaters who come out every Friday to shop, eat and listen.</li>
-        <li><strong>Get heard.</strong> Our waterfront stage is a great way to reach new fans and meet other local musicians.</li>
-        <li><strong>Pick your weeks.</strong> We have {{ site.data.season.size }} Friday slots, and you can tell us which dates you prefer.</li>
-        <li><strong>Paid gigs.</strong> Every band is paid, funded by the Town of Moriah with support from area businesses and vendors.</li>
-      </ul>
       <h2>What we're looking for</h2>
       <p>We book a range of genres so every week sounds a little different: jazz, bluegrass, folk, blues, rock and beyond. Bands are chosen based on availability, budget, special event nights, a balance of returning and new acts, and a good mix of sounds across the season.</p>
       <p>Solo and duo acts are welcome to apply, but we generally give preference to full bands and ensembles and keep solo and duo slots to a few per year.</p>
-      <h2>How it works</h2>
-      <ol>
-        <li><strong>Fill out the form</strong> below with your genre, preferred dates and any requirements.</li>
-        <li><strong>We review applications</strong> and reach out if we need more details.</li>
-        <li><strong>Get scheduled.</strong> We'll offer available dates and confirm details by email.</li>
-        <li><strong>Schedule published.</strong> The full lineup goes up in late April or May, and we start promoting your night.</li>
-        <li><strong>Rock and roll.</strong> Show up, set up, play and have a great time.</li>
-      </ol>
     </div>
     <div class="info-box">
-      <h3>We provide</h3>
+      <h3>Performer guidelines</h3>
       <ul class="checklist">
-        <li><strong>A stage:</strong> 10' x 24' elevated, with stairs and a canvas roof, provided by {{ site.location.name }}</li>
-        <li><strong>Lighting:</strong> warm white string lights plus LED wash lights</li>
-        <li><strong>Marketing:</strong> social media, news, radio and web</li>
-        <li><strong>An audience</strong> of local and regional shoppers and vendors</li>
-        <li><strong>Dinner nearby:</strong> food trucks, drinks and the Dockside Cafe</li>
-      </ul>
-      <h3 style="margin-top:1.6rem">Performer guidelines</h3>
-      <ul>
         <li><strong>Communicate.</strong> If you can't make your date, tell the Market Manager as soon as you can.</li>
         <li><strong>Keep it family friendly.</strong> No obscenities in lyrics, announcements or visuals.</li>
         <li><strong>Be on time.</strong> Be set up and ready when the market opens at 5 PM.</li>
         <li><strong>Report issues</strong> to the Market Manager rather than escalating.</li>
-        <li><strong>Volume:</strong> the Market Manager may ask you to turn it down.</li>
-        <li><strong>Covers:</strong> let us know if you play covers so we can arrange BMI, ASCAP and SESAC licensing.</li>
+        <li><strong>Mind the volume.</strong> The Market Manager may ask you to turn it down.</li>
+        <li><strong>Covers?</strong> Let us know so we can arrange BMI, ASCAP and SESAC licensing.</li>
         <li><strong>Have fun</strong> and enjoy the crowd!</li>
       </ul>
     </div>
   </div>
 </section>
-<section class="alt" id="apply">
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Band FAQ</p>
+      <h2>Before you apply</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is the gig paid?</summary><div><p>Yes. Every band is paid for their performance. The concert series is funded by the Town of Moriah, along with donations and sponsorships from area businesses and vendors.</p></div></details>
+      <details><summary>How long do we play?</summary><div><p>Music runs with the market, {{ site.season.hours }}. Plan to be set up and ready when the market opens at 5 PM.</p></div></details>
+      <details><summary>Do you book solo and duo acts?</summary><div><p>You're welcome to apply. We generally give preference to full bands and ensembles and keep solo and duo slots to a few per year.</p></div></details>
+      <details><summary>We play covers. Is that OK?</summary><div><p>Yes. Just let us know on the form so we can arrange BMI, ASCAP and SESAC licensing.</p></div></details>
+      <details><summary>When will we hear back?</summary><div><p>We reach out if we need more details, then offer available dates and confirm by email. The full lineup is published in late April or May.</p></div></details>
+      <details><summary>What's on stage?</summary><div><p>A 10' x 24' elevated stage with stairs and a canvas roof, warm white string lights and LED wash lights. Have a question about your setup? Note it on the form or <a href="mailto:{{ site.contact_email }}?subject=Band%20question">email us</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="tint-lake" id="apply">
   <div class="narrow">
     <div class="section-head">
-      <h2>Musician sign up form</h2>
+      <p class="eyebrow">{{ site.season.year }} musician sign up</p>
+      <h2>Apply to play</h2>
       <p>Trouble with the form below? <a href="{{ site.links.band_form }}" rel="noopener">Open it in a new tab</a>.</p>
     </div>
-    <iframe class="form-frame" src="{{ site.links.band_form_embed }}" title="2027 Musician Sign Up form" loading="lazy"></iframe>
+    <div class="form-shell">
+      <iframe class="form-frame" src="{{ site.links.band_form_embed }}" title="{{ site.season.year }} Musician Sign Up form" loading="lazy"></iframe>
+    </div>
   </div>
 </section>

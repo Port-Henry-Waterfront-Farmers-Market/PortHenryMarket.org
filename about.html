@@ -1,36 +1,78 @@
 ---
 layout: page
-title: About the Market
+title: Plan Your Visit
+heading: "Plan your <em>Friday</em> on the waterfront"
 permalink: /about
-hero_class: market
-eyebrow: Fridays · Father's Day to Labor Day
-lede: An open-air, producer-focused evening market on the shore of Lake Champlain.
-description: About the Port Henry Waterfront Farmers' Market. Dates, hours, location and how the market works.
+tone: lake
+photo: produce
+eyebrow: "Fridays · Father's Day to Labor Day"
+lede: An open-air, producer-focused evening market with free live music on the shore of Lake Champlain. Here's everything you need to know before you come.
+description: Plan your visit to the Port Henry Waterfront Farmers' Market and Summer Concert Series. Dates, hours, location, what to bring and how the market works.
+hero_cta:
+  - title: Get directions
+    link: maps_url
+    style: btn-navy btn-lg
+  - title: See the calendar
+    url: /calendar
+    style: btn-outline btn-lg
 ---
 <section>
   <div class="wrap split">
     <div class="prose">
+      <p class="eyebrow">About the market</p>
       <h2>Local food, right on the lake</h2>
       <p>The Port Henry Waterfront Farmers' Market is an open-air seasonal market held every Friday evening from Father's Day weekend through Labor Day weekend at <a href="{{ site.links.marina }}" rel="noopener">{{ site.location.name }}</a> in Port Henry, New York.</p>
       <p>We connect our community with local producers, promote sustainable local agriculture, and give small farms and makers a place to grow. Every week brings a free concert from our <a href="{{ '/concerts' | relative_url }}">Summer Concert Series</a>, and some weeks bring <a href="{{ '/events' | relative_url }}">special events</a> like car shows and cook-offs.</p>
       <p>The market is presented by the <a href="{{ site.links.chamber }}" rel="noopener">Moriah Chamber of Commerce</a> in partnership with the <a href="{{ site.links.town }}" rel="noopener">Town of Moriah</a>, hosted by {{ site.location.name }}, and run entirely by volunteers.</p>
-      <h3>Where to find us</h3>
-      <p>A map of the market layout is available <a href="{{ site.location.layout_map_url }}" rel="noopener">here</a>.</p>
+      <h3>What you'll find</h3>
+      <ul class="cats">
+        <li>Produce</li><li>Meat &amp; eggs</li><li>Baked goods</li><li>Prepared food</li><li>Drinks</li><li>Crafts &amp; art</li><li>Food trucks</li><li>Live music</li>
+      </ul>
+      <p style="margin-top:1.4rem"><a href="{{ '/vendors' | relative_url }}">Meet this season's vendors →</a></p>
     </div>
-    <div class="info-box">
-      <h3>{{ site.season.year }} Season</h3>
-      <dl>
-        <div><dt>Days</dt><dd>Every Friday, {{ site.season.first_friday_label }} – {{ site.season.last_friday_label }}</dd></div>
-        <div><dt>Hours</dt><dd>{{ site.season.hours }}</dd></div>
-        <div><dt>Location</dt><dd>{{ site.location.name }}<br>{{ site.location.street }}<br>{{ site.location.city }}, {{ site.location.state }} {{ site.location.zip }}</dd></div>
-        <div><dt>Contact</dt><dd><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></dd></div>
+    <aside class="visit-card">
+      <h3>{{ site.season.year }} season</h3>
+      <dl class="facts">
+        <div>{% include icon.html name="calendar" %}<dt>Days</dt><dd>Every Friday, {{ site.season.first_friday_label }} – {{ site.season.last_friday_label }}</dd></div>
+        <div>{% include icon.html name="clock" %}<dt>Hours</dt><dd>{{ site.season.hours }}</dd></div>
+        <div>{% include icon.html name="pin" %}<dt>Location</dt><dd>{{ site.location.name }}<br>{{ site.location.street }}<br>{{ site.location.city }}, {{ site.location.state }} {{ site.location.zip }}</dd></div>
+        <div>{% include icon.html name="ticket" %}<dt>Cost</dt><dd>Free to attend</dd></div>
+        <div>{% include icon.html name="mail" %}<dt>Contact</dt><dd><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></dd></div>
       </dl>
-      <p style="margin:1.4rem 0 0" class="btn-row"><a class="btn btn-primary" href="{{ site.location.maps_url }}" rel="noopener">Directions</a><a class="btn btn-outline" href="{{ '/calendar' | relative_url }}">Calendar</a></p>
+      <a class="btn btn-navy btn-block" href="{{ site.location.maps_url }}" rel="noopener">Get directions</a>
+    </aside>
+  </div>
+</section>
+<section class="tint-sand">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Market map</p>
+      <h2>Find your way around</h2>
+      <p>Open the <a href="{{ site.location.layout_map_url }}" rel="noopener">market layout map</a> in a new tab.</p>
+    </div>
+    <iframe class="map-frame" src="{{ site.location.embed_url }}" title="Map of the Port Henry Waterfront Farmers' Market" loading="lazy"></iframe>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Visitor FAQ</p>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Does it cost anything to come?</summary><div><p>No. The market and the concert are free to attend. Bring money for food, produce and goods from vendors.</p></div></details>
+      <details><summary>What should I bring?</summary><div><p>A lawn chair or blanket for the concert, a bag for your shopping, and an appetite: food trucks, drinks and the Dockside Cafe are on site.</p></div></details>
+      <details><summary>Can I bring my dog?</summary><div><p>Yes, well-behaved dogs are welcome on a short, non-retractable leash. Please read our <a href="{{ '/dog-policy' | relative_url }}">dog policy</a> before you come.</p></div></details>
+      <details><summary>Who's playing this week?</summary><div><p>Check the <a href="{{ '/calendar' | relative_url }}">season calendar</a> or the <a href="{{ '/concerts' | relative_url }}">concert lineup</a>. Bands are added as they're confirmed.</p></div></details>
+      <details><summary>Is it good for kids?</summary><div><p>Yes. It's a family-friendly evening, and performers keep it that way.</p></div></details>
     </div>
   </div>
 </section>
-<section class="alt">
+<section style="padding-top:0">
   <div class="wrap">
-    <iframe class="map-frame" src="{{ site.location.embed_url }}" title="Map of the Port Henry Waterfront Farmers' Market" loading="lazy"></iframe>
+    <div class="cta-band navy">
+      <div><h2>See you Friday</h2><p>{{ site.season.hours }} · {{ site.season.first_friday_label }} – {{ site.season.last_friday_label }} · {{ site.location.name }}</p></div>
+      <a class="btn btn-gold" href="{{ '/calendar' | relative_url }}">What's on this summer</a>
+    </div>
   </div>
 </section>

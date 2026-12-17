@@ -1,16 +1,30 @@
+{%- if site.announcement.text and site.announcement.text != "" -%}
+<div class="announce">
+  <div class="wrap">
+    <p><span class="announce-dot" aria-hidden="true"></span><span class="announce-text">{{ site.announcement.text }}</span>{% for l in site.announcement.links %} <a href="{{ l.url | relative_url }}">{{ l.title }} <span aria-hidden="true">→</span></a>{% endfor %}</p>
+  </div>
+</div>
+{%- endif %}
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
-      <span class="brand-mark" aria-hidden="true"><img src="{{ '/assets/img/logo-mark.png' | relative_url }}" alt="" height="46"></span>
-      <span class="brand-text"><strong>Port Henry</strong><small>Waterfront Farmers' Market</small></span>
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+      <img class="brand-mark" src="{{ '/assets/img/logo-mark.png' | relative_url }}" alt="" width="82" height="48">
+      <span class="brand-text"><strong>Port Henry</strong><small>Waterfront Market &amp; Concerts</small></span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span></button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul>
-        {% for item in site.nav %}
-        <li><a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
-        {% endfor %}
+      <ul class="nav-links">
+        {%- for item in site.nav %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.url == item.url | append: '/' %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+        <li class="nav-extra"><a href="{{ '/volunteer' | relative_url }}"{% if page.url contains '/volunteer' %} aria-current="page"{% endif %}>Volunteer</a></li>
       </ul>
+      <div class="nav-cta">
+        {%- for item in site.nav_cta %}
+        <a class="btn btn-sm {% cycle 'btn-gold', 'btn-clay' %}" href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {%- endfor %}
+      </div>
+      <p class="nav-meta">Fridays {{ site.season.hours }} · {{ site.season.first_friday_label }} – {{ site.season.last_friday_label }} · Free</p>
     </nav>
   </div>
 </header>
