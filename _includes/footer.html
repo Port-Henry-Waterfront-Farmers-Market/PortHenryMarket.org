@@ -1,0 +1,40 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <img class="footer-logo" src="{{ '/assets/img/logo-light.png' | relative_url }}" alt="Port Henry Waterfront Farmers Market logo" loading="lazy">
+      <p>A producer-focused farm and makers market with a free Summer Concert Series. Fridays, {{ site.season.hours }}, Father's Day weekend through Labor Day weekend.</p>
+      <ul class="social">
+        {% for s in site.social %}<li><a href="{{ s.url }}" rel="noopener">{{ s.name }}</a></li>{% endfor %}
+        <li><a href="mailto:{{ site.contact_email }}">Email us</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-head">Visit</p>
+      <p>{{ site.location.name }}<br>{{ site.location.street }}<br>{{ site.location.city }}, {{ site.location.state }} {{ site.location.zip }}</p>
+      <p><a href="{{ site.location.maps_url }}" rel="noopener">Get directions</a></p>
+    </div>
+    <div>
+      <p class="footer-head">Explore</p>
+      <ul class="footer-links">
+        <li><a href="{{ '/calendar' | relative_url }}">Season calendar</a></li>
+        <li><a href="{{ '/concerts' | relative_url }}">Summer Concert Series</a></li>
+        <li><a href="{{ '/events' | relative_url }}">Special events</a></li>
+        <li><a href="{{ '/vendor' | relative_url }}">Become a vendor</a></li>
+        <li><a href="{{ '/band-sign-up' | relative_url }}">Musician sign up</a></li>
+        <li><a href="{{ '/volunteer' | relative_url }}">Volunteer</a></li>
+        <li><a href="{{ '/dog-policy' | relative_url }}">Dog policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-head">Presented by</p>
+      <ul class="footer-links">
+        <li><a href="{{ site.links.chamber }}" rel="noopener">Moriah Chamber of Commerce</a></li>
+        <li><a href="{{ site.links.town }}" rel="noopener">Town of Moriah</a></li>
+        <li><a href="{{ site.links.marina }}" rel="noopener">Bridgeview Harbour Marina</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© {{ site.season.year }} Port Henry Waterfront Farmers' Market · Port Henry, New York on Lake Champlain · Run 100% by volunteers</p>
+  </div>
+</footer>

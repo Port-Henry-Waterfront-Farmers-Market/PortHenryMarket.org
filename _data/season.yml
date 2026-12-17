@@ -1,0 +1,42 @@
+# One entry per market Friday. Edit this file to publish the lineup.
+#   band:        name of the act (leave blank until confirmed)
+#   band_url:    website or Facebook page (optional)
+#   genre:       short description, e.g. "Bluegrass" (optional)
+#   events:      list of event ids from _data/events.yml happening that night
+#   note:        short extra line shown on the calendar (optional)
+- date: 2027-06-18
+  band: ""
+  events: [fathers-day]
+- date: 2027-06-25
+  band: ""
+  events: []
+- date: 2027-07-02
+  band: ""
+  events: [independence-day]
+- date: 2027-07-09
+  band: ""
+  events: []
+- date: 2027-07-16
+  band: ""
+  events: []
+- date: 2027-07-23
+  band: ""
+  events: []
+- date: 2027-07-30
+  band: ""
+  events: []
+- date: 2027-08-06
+  band: ""
+  events: []
+- date: 2027-08-13
+  band: ""
+  events: []
+- date: 2027-08-20
+  band: ""
+  events: []
+- date: 2027-08-27
+  band: ""
+  events: []
+- date: 2027-09-03
+  band: ""
+  events: [labor-day-kickoff]

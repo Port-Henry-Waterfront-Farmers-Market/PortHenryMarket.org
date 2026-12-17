@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<section class="page-hero {{ page.hero_class }}">
+  <div class="wrap">
+    {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  </div>
+  {% include wave.html %}
+</section>
+{{ content }}

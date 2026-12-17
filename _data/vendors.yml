@@ -1,0 +1,5 @@
+# Market vendors. Add one entry per vendor.
+#   name, category (Produce | Meat & Eggs | Baked Goods | Prepared Food | Drinks | Crafts & Art | Other),
+#   description, url (optional), town (optional)
+# Leave the list empty ([]) to show the "coming soon" message.
+[]

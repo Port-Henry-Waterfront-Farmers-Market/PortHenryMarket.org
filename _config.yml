@@ -1,0 +1,71 @@
+title: Port Henry Waterfront Farmers' Market
+tagline: Farmers Market + Summer Concert Series on Lake Champlain
+description: >-
+  A producer-focused evening farmers market and free Summer Concert Series,
+  every Friday 5 to 8 PM from Father's Day weekend to Labor Day weekend at
+  Bridgeview Harbour Marina in Port Henry, NY.
+url: https://www.porthenrymarket.org
+baseurl: ""
+timezone: America/New_York
+markdown: kramdown
+permalink: pretty
+
+# ---- Season settings: update these once a year ----
+season:
+  year: 2027
+  first_friday: 2027-06-18
+  last_friday: 2027-09-03
+  first_friday_label: June 18
+  last_friday_label: September 3
+  hours: 5:00 PM – 8:00 PM
+  start_time: "17:00"
+  end_time: "20:00"
+  schedule_published: false   # set true once the band lineup is final
+
+location:
+  name: Bridgeview Harbour Marina
+  street: 36 Harbour Lane
+  city: Port Henry
+  state: NY
+  zip: "12974"
+  maps_url: https://maps.app.goo.gl/SS3CmQPpYrTpUZ8p7
+  layout_map_url: https://www.google.com/maps/d/viewer?mid=1hSxknmmw13wsaGtblgS12Ul9L64i2vU
+  embed_url: https://www.google.com/maps/d/embed?mid=1hSxknmmw13wsaGtblgS12Ul9L64i2vU
+
+contact_email: info@porthenrymarket.org
+
+links:
+  marina: https://www.bridgeviewharbour.com/
+  chamber: https://moriahchamber.org/
+  town: https://www.porthenrymoriah.com/living-here/town-moriah/town-government
+  vendor_signup: https://managemymarket.com/landing.aspx?orgID=2498
+  band_form: https://docs.google.com/forms/d/e/1FAIpQLScERE1UnRvCaDyP2fnbM1mdCrQfEUNrnV8L9MQ5jLZlWH2Dmg/viewform
+  band_form_embed: https://docs.google.com/forms/d/e/1FAIpQLScERE1UnRvCaDyP2fnbM1mdCrQfEUNrnV8L9MQ5jLZlWH2Dmg/viewform?embedded=true
+
+social:
+  - name: Facebook
+    url: https://www.facebook.com/PortHenryMarket
+  - name: Instagram
+    url: https://www.instagram.com/porthenrymarket/
+  - name: YouTube
+    url: https://www.youtube.com/@porthenrymarket
+
+nav:
+  - title: Market
+    url: /about
+  - title: Concerts
+    url: /concerts
+  - title: Events
+    url: /events
+  - title: Calendar
+    url: /calendar
+  - title: Vendors
+    url: /vendors
+  - title: Get Involved
+    url: /volunteer
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/bundle/
