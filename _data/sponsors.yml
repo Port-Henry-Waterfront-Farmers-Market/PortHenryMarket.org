@@ -1,0 +1,10 @@
+# Concert and market sponsors. Shown in a "Thank you to our sponsors" strip
+# on the home and concerts pages once this list has entries.
+#   name: business name (required)
+#   url:  website (optional)
+#   logo: file in assets/img/sponsors/ (optional; name is shown if no logo)
+# Example:
+# - name: Example Hardware
+#   url: https://example.com
+#   logo: example-hardware.png
+[]
