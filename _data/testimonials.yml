@@ -1,0 +1,12 @@
+# Quotes from real shoppers, vendors and bands. Shown on the home, vendor and
+# band pages once added. Please only use real quotes, with permission.
+#   quote:    the words (keep it to one or two sentences)
+#   name:     who said it, e.g. "Jane D."
+#   role:     e.g. "Vendor, Example Farm" or "Shopper from Mineville"
+#   audience: shopper | vendor | band   (controls which page it appears on)
+# Example:
+# - quote: "Our favorite Friday night in the summer."
+#   name: Jane D.
+#   role: Shopper from Port Henry
+#   audience: shopper
+[]

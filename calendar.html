@@ -1,37 +1,57 @@
 ---
 layout: page
 title: Season Calendar
+heading: "The 2027 season, <em>Friday by Friday</em>"
 permalink: /calendar
-eyebrow: "2027 Season"
-lede: Every Friday from Father's Day weekend to Labor Day weekend. See who's playing and what's happening each week.
+tone: lake
+eyebrow: "Fridays · 5–8 PM · Free"
+lede: See who's on stage each Friday, which nights have a car show or cook-off, and add the whole season to your phone.
 description: The 2027 Port Henry Waterfront Farmers' Market calendar. Bands, car shows and special events every Friday, 5 to 8 PM.
+compact: true
+hide_footer_cta: true
 ---
-<section>
+<section style="padding-top:clamp(1.5rem,4vw,3rem)">
   <div class="wrap">
     {% unless site.season.schedule_published %}
-    <div class="notice"><strong>The {{ site.season.year }} band lineup is coming together.</strong> Market dates are set. Bands will be added here as they're confirmed, with the full schedule out in late April or May.</div>
+    <div class="notice">{% include icon.html name="guitar" %}<p><strong>The {{ site.season.year }} band lineup is coming together.</strong> Market dates are set. Bands are added here as they're confirmed, with the full schedule out in late April or May. Follow us on <a href="https://www.facebook.com/PortHenryMarket" rel="noopener">Facebook</a> for announcements.</p></div>
     {% endunless %}
     <div class="cal-toolbar">
       <div class="view-toggle" role="group" aria-label="Calendar view">
         <button type="button" data-view="month" aria-pressed="true">Month</button>
         <button type="button" data-view="list" aria-pressed="false">List</button>
       </div>
-      <a class="btn btn-outline" href="{{ '/calendar.ics' | relative_url }}" download>＋ Add to my calendar</a>
+      <a class="btn btn-outline btn-sm" href="{{ '/calendar.ics' | relative_url }}">{% include icon.html name="calendar" %} Add to my calendar</a>
     </div>
     <div id="cal-month-view">
-      <div class="cal-toolbar" style="justify-content:center">
-        <div class="month-nav">
-          <button class="icon-btn" id="cal-prev" type="button" aria-label="Previous month">‹</button>
-          <h2 id="cal-title" aria-live="polite">June {{ site.season.year }}</h2>
-          <button class="icon-btn" id="cal-next" type="button" aria-label="Next month">›</button>
+      <div class="cal-panel">
+        <div class="cal-toolbar" style="justify-content:center">
+          <div class="month-nav">
+            <button class="icon-btn" id="cal-prev" type="button" aria-label="Previous month">‹</button>
+            <h2 id="cal-title" aria-live="polite">June {{ site.season.year }}</h2>
+            <button class="icon-btn" id="cal-next" type="button" aria-label="Next month">›</button>
+          </div>
         </div>
+        <div class="month-tabs" id="cal-months" aria-label="Jump to month"></div>
+        <div class="cal-grid" id="calendar"><div id="cal-grid" style="display:contents"></div></div>
       </div>
-      <div class="cal-grid" id="calendar"><div id="cal-grid" style="display:contents"></div></div>
-      <div class="cal-legend"><span>Market night, {{ site.season.hours }}</span></div>
+      <div class="cal-legend">
+        <span><i></i>Market night, {{ site.season.hours }}, with live music</span>
+        <span><i class="holiday"></i>Holiday weekend</span>
+        <span><i class="car-show"></i>Car show</span>
+        <span><i class="food"></i>Food event</span>
+      </div>
     </div>
     <div id="cal-list" class="upcoming" hidden></div>
     <noscript>
       <ul>{% for f in site.data.season %}<li>{{ f.date | date: '%A, %B %-d' }}: {{ f.band | default: 'Band TBA' }}</li>{% endfor %}</ul>
     </noscript>
+
+    <div class="cta-band navy cal-subscribe">
+      <div>
+        <h2>Never miss a Friday</h2>
+        <p>Add all {{ site.data.season.size }} market Fridays to your phone or computer calendar in one tap.</p>
+      </div>
+      <a class="btn btn-gold" href="{{ '/calendar.ics' | relative_url }}">Add to my calendar</a>
+    </div>
   </div>
 </section>

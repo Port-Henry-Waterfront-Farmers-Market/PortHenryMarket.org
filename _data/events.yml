@@ -2,6 +2,8 @@
 # Friday's "events" list in _data/season.yml.
 #   type: one of  holiday | car-show | food | community
 #   dates_tba: true if the event is returning but its Fridays aren't set yet
+#   photo:     optional photo slot from _data/photos.yml shown on the Events page
+#              (e.g. car_show). Without one, an icon for the event type is shown.
 - id: fathers-day
   name: Father's Day Weekend Opener
   type: holiday
@@ -16,6 +18,7 @@
   name: Car Show with the Moriah Miners
   type: car-show
   icon: "🚗"
+  photo: car_show
   dates_tba: true
   summary: Classic cars, hot rods and trucks line the marina, hosted with the Moriah Miners. Several Fridays each summer.
 - id: michigan-sauce

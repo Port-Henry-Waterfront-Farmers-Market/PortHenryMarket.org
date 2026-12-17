@@ -1,0 +1,17 @@
+{%- comment -%}
+  A photo slot. Shows assets/img/photos/<slot>.jpg (or the "file" set in
+  _data/photos.yml) when it exists, otherwise an illustration.
+  Params: slot (required), art (illustration kind, defaults to slot),
+          class (extra classes), eager (true for above-the-fold images)
+{%- endcomment -%}
+{%- assign ph = site.data.photos[include.slot] -%}
+{%- assign ph_file = ph.file | default: include.slot | append: '.jpg' -%}
+{%- if ph.file -%}{%- assign ph_file = ph.file -%}{%- endif -%}
+{%- assign ph_path = '/assets/img/photos/' | append: ph_file -%}
+{%- assign ph_found = site.static_files | where: 'path', ph_path | first -%}
+{%- assign ph_art = include.art | default: include.slot -%}
+{%- if ph_found -%}
+<figure class="ph has-photo {{ include.class }}"><img src="{{ ph_path | relative_url }}" alt="{{ ph.alt | escape }}"{% unless include.eager %} loading="lazy"{% endunless %} decoding="async"></figure>
+{%- else -%}
+<figure class="ph art art-{{ ph_art }} {{ include.class }}" data-photo-slot="{{ include.slot }}">{% include art.html kind=ph_art %}</figure>
+{%- endif -%}

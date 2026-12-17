@@ -52,8 +52,9 @@ social:
   - name: YouTube
     url: https://www.youtube.com/@porthenrymarket
 
+# Main menu. nav_cta items show as buttons on the right of the header.
 nav:
-  - title: Market
+  - title: Visit
     url: /about
   - title: Concerts
     url: /concerts
@@ -63,11 +64,28 @@ nav:
     url: /calendar
   - title: Vendors
     url: /vendors
-  - title: Get Involved
-    url: /volunteer
+nav_cta:
+  - title: Sell here
+    url: /vendor
+  - title: Play here
+    url: /band-sign-up
+
+# Thin bar across the top of every page. Leave text blank ("") to hide it.
+announcement:
+  text: "Now booking for 2027:"
+  links:
+    - title: Vendors apply
+      url: /vendor
+    - title: Bands apply
+      url: /band-sign-up
+
+# Photos: see README ("Adding photos"). Drop files into assets/img/photos/
+# named after a slot in _data/photos.yml (hero.jpg, market.jpg, stage.jpg ...).
+# Until a photo exists, each slot shows a matching illustration.
 
 exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
   - vendor/bundle/
+  - assets/img/photos/README.md

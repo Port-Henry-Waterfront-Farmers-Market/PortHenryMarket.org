@@ -1,0 +1,42 @@
+# Photo slots used around the site.
+#
+# To add a photo: save it as assets/img/photos/<slot>.jpg (for example
+# assets/img/photos/hero.jpg) and update the "alt" text below so screen
+# readers can describe it. That's it: the site picks it up on the next build.
+# Until a file exists, the slot shows a matching illustration instead.
+#
+# Using a .webp, .png or a different file name? Set "file:" for that slot,
+# e.g.  file: hero-2027.webp
+#
+# Recommended sizes (landscape unless noted), JPG at ~80% quality, under 400 KB:
+#   hero      2400 x 1350  wide shot of the market or stage at golden hour
+#   market    1600 x 1200  shoppers between the vendor tents
+#   stage     1600 x 1200  a band playing on the lakeside stage
+#   sunset    1600 x 1200  the lake at sunset from the marina
+#   produce   1200 x 1200  close-up of a produce table (square is fine)
+#   car_show  1600 x 1200  classic cars lined up at the marina
+#   crowd     1600 x 1200  people relaxing in lawn chairs listening
+#   vendors   1600 x 1200  a vendor at their booth (vendor recruitment page)
+#   band      1600 x 1200  musicians on stage (band recruitment page)
+#   volunteers 1600 x 1200 volunteers at the info table
+
+hero:
+  alt: "The Port Henry Waterfront Farmers' Market on a summer Friday evening by Lake Champlain"
+market:
+  alt: "Shoppers browsing vendor tents at the market"
+stage:
+  alt: "A band playing on the lakeside stage at Bridgeview Harbour Marina"
+sunset:
+  alt: "Sunset over Lake Champlain from the marina"
+produce:
+  alt: "Fresh local produce on a vendor's table"
+car_show:
+  alt: "Classic cars lined up at the market car show"
+crowd:
+  alt: "Neighbors in lawn chairs enjoying a Friday concert"
+vendors:
+  alt: "A local vendor at their market booth"
+band:
+  alt: "Musicians performing at the Summer Concert Series"
+volunteers:
+  alt: "Market volunteers at the information table"

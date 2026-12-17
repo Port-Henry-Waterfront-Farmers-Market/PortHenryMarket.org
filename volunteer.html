@@ -1,22 +1,34 @@
 ---
 layout: page
 title: Volunteer at the Market
+heading: "Run by neighbors. <em>Join us.</em>"
 permalink: /volunteer
+tone: peach
+photo: volunteers
+art: market
 eyebrow: Organize · Market · Grow
-lede: The Port Henry Waterfront Farmers' Market is run 100% by volunteers. Come help make Friday nights happen.
+lede: The Port Henry Waterfront Farmers' Market is run 100% by volunteers. Come help make Friday nights happen, for an evening or the whole summer.
 description: Volunteer with the Port Henry Waterfront Farmers' Market and Summer Concert Series.
+hero_cta:
+  - title: Email us to volunteer
+    url: "mailto:info@porthenrymarket.org?subject=I%27d%20like%20to%20volunteer"
+    style: btn-primary btn-lg
 ---
 <section>
   <div class="wrap">
-    <div class="cards">
-      <div class="card"><div class="emoji" aria-hidden="true">⛺</div><h3>Market nights</h3><p>Help with setup, the info table, and cleanup on Friday evenings.</p></div>
-      <div class="card"><div class="emoji" aria-hidden="true">📣</div><h3>Marketing</h3><p>Photos, social media posts, flyers and spreading the word around town.</p></div>
-      <div class="card"><div class="emoji" aria-hidden="true">🎶</div><h3>Concerts &amp; events</h3><p>Help run car shows, cook-offs and holiday nights, or help book bands.</p></div>
-      <div class="card"><div class="emoji" aria-hidden="true">🌱</div><h3>Planning</h3><p>Join the organizers from the Moriah Chamber of Commerce and Bridgeview Harbour Marina to grow the market.</p></div>
+    <div class="section-head">
+      <p class="eyebrow">Ways to help</p>
+      <h2>Pick what fits you</h2>
+    </div>
+    <div class="benefits four">
+      <div class="benefit">{% include icon.html name="basket" %}<h3>Market nights</h3><p>Help with setup, the info table, and cleanup on Friday evenings.</p></div>
+      <div class="benefit">{% include icon.html name="megaphone" %}<h3>Marketing</h3><p>Photos, social media posts, flyers and spreading the word around town.</p></div>
+      <div class="benefit">{% include icon.html name="guitar" %}<h3>Concerts &amp; events</h3><p>Help run car shows, cook-offs and holiday nights, or help book bands.</p></div>
+      <div class="benefit">{% include icon.html name="leaf" %}<h3>Planning</h3><p>Join the organizers from the Moriah Chamber of Commerce and {{ site.location.name }} to grow the market.</p></div>
     </div>
     <div class="cta-band" style="margin-top:3rem">
       <div><h2>Ready to help?</h2><p>Send us a note with what you're interested in and when you're available.</p></div>
-      <a class="btn btn-light" href="mailto:{{ site.contact_email }}?subject=I%27d%20like%20to%20volunteer">Email us to volunteer</a>
+      <a class="btn btn-gold btn-lg" href="mailto:{{ site.contact_email }}?subject=I%27d%20like%20to%20volunteer">Email us to volunteer</a>
     </div>
   </div>
 </section>

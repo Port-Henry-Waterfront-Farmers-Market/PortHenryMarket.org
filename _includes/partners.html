@@ -1,0 +1,23 @@
+<section class="partners" aria-label="Partners and sponsors">
+  <div class="wrap">
+    <div class="partner-row">
+      <p class="partner-label">Presented by</p>
+      <ul class="partner-list">
+        <li><a href="{{ site.links.chamber }}" rel="noopener">Moriah Chamber of Commerce</a></li>
+        <li><a href="{{ site.links.town }}" rel="noopener">Town of Moriah</a></li>
+        <li><a href="{{ site.links.marina }}" rel="noopener">{{ site.location.name }}</a></li>
+      </ul>
+    </div>
+    {% if site.data.sponsors.size > 0 %}
+    <div class="partner-row">
+      <p class="partner-label">Thank you to our sponsors</p>
+      <ul class="partner-list sponsors">
+        {% for s in site.data.sponsors %}
+        <li>{% if s.url %}<a href="{{ s.url }}" rel="noopener">{% endif %}{% if s.logo %}<img src="{{ '/assets/img/sponsors/' | append: s.logo | relative_url }}" alt="{{ s.name | escape }}" loading="lazy">{% else %}{{ s.name }}{% endif %}{% if s.url %}</a>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    <p class="partner-ask">Want your business here? <a href="mailto:{{ site.contact_email }}?subject=Sponsoring%20the%20Port%20Henry%20Market">Ask about sponsoring a Friday concert</a>.</p>
+  </div>
+</section>

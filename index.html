@@ -3,123 +3,235 @@ layout: default
 title: Farmers Market + Summer Concert Series on Lake Champlain
 slug: home
 ---
-<section class="hero">
-  <div class="wrap hero-grid">
-   <div>
-    <p class="eyebrow">Fridays · {{ site.season.hours }} · {{ site.season.year }} Season</p>
-    <h1>Fresh food, live music &amp; <em>Lake Champlain</em> sunsets.</h1>
-    <p class="lede">The Port Henry Waterfront Farmers' Market and Summer Concert Series. Local farmers and makers, food trucks, and a free concert on the waterfront every Friday evening, all summer long.</p>
-    <ul class="hero-meta">
-      <li>📅 {{ site.season.first_friday_label }} – {{ site.season.last_friday_label }}</li>
-      <li>📍 {{ site.location.name }}, Port Henry NY</li>
-      <li>🎟️ Free to attend</li>
+{%- assign hero_photo = site.data.photos.hero.file | default: 'hero.jpg' -%}
+{%- assign hero_path = '/assets/img/photos/' | append: hero_photo -%}
+{%- assign hero_found = site.static_files | where: 'path', hero_path | first -%}
+<section class="hero{% if hero_found %} has-photo{% endif %}"{% if hero_found %} style="--hero-img: url('{{ hero_path | relative_url }}')"{% endif %}>
+  {% unless hero_found %}
+  <svg class="hero-scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1f2c3c"/><stop offset=".34" stop-color="#2f4157"/><stop offset=".58" stop-color="#4e5469"/>
+        <stop offset=".76" stop-color="#8f6468"/><stop offset=".9" stop-color="#d8896b"/><stop offset="1" stop-color="#f4ae7e"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="640" fill="url(#hero-sky)"/>
+    <path d="M-20 14 Q360 104 740 44 T1460 14" fill="none" stroke="#fbf6ec" stroke-opacity=".35" stroke-width="1.5"/>
+    <g fill="#fdcb5f"><circle cx="43" cy="32" r="5"/><circle cx="170" cy="54" r="5"/><circle cx="296" cy="67" r="5"/><circle cx="423" cy="72" r="5"/><circle cx="550" cy="69" r="5"/><circle cx="676" cy="57" r="5"/><circle cx="803" cy="39" r="5"/><circle cx="927" cy="24" r="5"/><circle cx="1049" cy="14" r="5"/><circle cx="1169" cy="9" r="5"/><circle cx="1287" cy="9" r="5"/><circle cx="1403" cy="14" r="5"/></g>
+    <g fill="#fdcb5f" opacity=".14"><circle cx="43" cy="32" r="12"/><circle cx="170" cy="54" r="12"/><circle cx="296" cy="67" r="12"/><circle cx="423" cy="72" r="12"/><circle cx="550" cy="69" r="12"/><circle cx="676" cy="57" r="12"/><circle cx="803" cy="39" r="12"/><circle cx="927" cy="24" r="12"/><circle cx="1049" cy="14" r="12"/><circle cx="1169" cy="9" r="12"/><circle cx="1287" cy="9" r="12"/><circle cx="1403" cy="14" r="12"/></g>
+    <g class="sun sun-wide"><circle cx="1110" cy="610" r="170" fill="#fdcb5f" opacity=".1"/><circle cx="1110" cy="610" r="230" fill="#fdcb5f" opacity=".06"/><circle cx="1110" cy="610" r="120" fill="#fdcb5f"/></g>
+    <g class="sun sun-narrow"><circle cx="890" cy="610" r="124" fill="#fdcb5f" opacity=".1"/><circle cx="890" cy="610" r="86" fill="#fdcb5f"/></g>
+    <path d="M0 596 Q120 560 250 578 T520 566 Q640 548 760 572 T1000 566 Q1120 540 1250 566 T1440 560 V650 H0 Z" fill="#6a5a6e"/>
+    <path d="M0 620 Q200 598 400 612 T800 606 T1200 614 T1440 604 V650 H0 Z" fill="#46536a"/>
+    <rect x="0" y="636" width="1440" height="164" fill="#2b3b4f"/>
+    <g fill="none" stroke="#659fb6" stroke-width="3" stroke-linecap="round" opacity=".75">
+      <path d="M40 676 q22 -10 44 0 t44 0 t44 0 t44 0 M420 668 q22 -10 44 0 t44 0 t44 0 M1290 676 q22 -10 44 0 t44 0 t44 0"/>
+      <path d="M140 718 q22 -10 44 0 t44 0 t44 0 t44 0 t44 0 M560 730 q22 -10 44 0 t44 0 t44 0 t44 0 M1240 726 q22 -10 44 0 t44 0 t44 0 t44 0"/>
+      <path d="M0 772 q22 -10 44 0 t44 0 t44 0 M300 778 q22 -10 44 0 t44 0 t44 0 t44 0 t44 0 t44 0 M1100 776 q22 -10 44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0"/>
+    </g>
+    <g class="sun sun-wide" fill="none" stroke="#fdcb5f" stroke-width="5" stroke-linecap="round">
+      <path d="M1000 660 h220 M1030 686 h160 M1060 712 h100 M1080 738 h60 M1098 764 h24"/>
+    </g>
+    <g class="sun sun-narrow" fill="none" stroke="#fdcb5f" stroke-width="5" stroke-linecap="round">
+      <path d="M820 660 h140 M840 686 h100 M860 712 h60 M876 738 h28"/>
+    </g>
+  </svg>
+  {% endunless %}
+  <div class="wrap hero-inner">
+    <p class="eyebrow">{{ site.season.year }} season · Fridays {{ site.season.hours }}</p>
+    <h1>Fresh food. <span class="nw">Live music.</span><br><em>Lake&nbsp;Champlain sunsets.</em></h1>
+    <p class="lede">Every summer Friday, Port Henry's waterfront becomes a farmers market <strong>and</strong> a free concert. Shop local, grab dinner, pull up a chair and stay for the music.</p>
+    <ul class="hero-facts">
+      <li>{% include icon.html name="calendar" %}{{ site.season.first_friday_label }} – {{ site.season.last_friday_label }}</li>
+      <li>{% include icon.html name="pin" %}{{ site.location.name }}</li>
+      <li>{% include icon.html name="ticket" %}Free to attend</li>
     </ul>
     <div class="btn-row">
-      <a class="btn btn-primary" href="{{ '/calendar' | relative_url }}">See the {{ site.season.year }} calendar</a>
-      <a class="btn btn-ghost" href="{{ site.location.maps_url }}" rel="noopener">Get directions</a>
+      <a class="btn btn-gold btn-lg" href="{{ '/calendar' | relative_url }}">See what's on this summer</a>
+      <a class="btn btn-ghost btn-lg" href="{{ site.location.maps_url }}" rel="noopener">Get directions</a>
     </div>
-   </div>
-   <img class="hero-logo" src="{{ '/assets/img/logo-light.png' | relative_url }}" alt="Port Henry Waterfront Farmers Market logo">
   </div>
-  {% include wave.html %}
 </section>
 
-<div class="next-up">
+<section class="paths-wrap" aria-label="Find your way in">
+  <div class="wrap">
+    <div class="paths">
+      <a class="path path-visit" href="{{ '/about' | relative_url }}">
+        <span class="path-icon">{% include icon.html name="basket" %}</span>
+        <span class="path-kicker">Visit</span>
+        <strong>Shop, eat &amp; listen</strong>
+        <span class="path-text">Local food, makers and a free show every Friday night.</span>
+        <span class="path-go">Plan your Friday {% include icon.html name="arrow" %}</span>
+      </a>
+      <a class="path path-sell" href="{{ '/vendor' | relative_url }}">
+        <span class="path-icon">{% include icon.html name="leaf" %}</span>
+        <span class="path-kicker">Sell</span>
+        <strong>Bring your goods</strong>
+        <span class="path-text">Farmers, food makers and artisans. $10 a week, no fee unless approved.</span>
+        <span class="path-go">Vendor info {% include icon.html name="arrow" %}</span>
+      </a>
+      <a class="path path-play" href="{{ '/band-sign-up' | relative_url }}">
+        <span class="path-icon">{% include icon.html name="guitar" %}</span>
+        <span class="path-kicker">Play</span>
+        <strong>Take the lakeside stage</strong>
+        <span class="path-text">Paid Friday evening gigs for bands. {{ site.season.year }} applications are open.</span>
+        <span class="path-go">Apply to play {% include icon.html name="arrow" %}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="next-up" aria-label="Next market night">
   <div class="wrap">
     <div class="next-card" id="next-friday">
       <div><h2>Fridays, {{ site.season.hours }}</h2><p>{{ site.season.first_friday_label }} through {{ site.season.last_friday_label }}, {{ site.season.year }}</p></div>
     </div>
   </div>
-</div>
+</section>
 
-<section>
+<section class="duo">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Two great reasons to come down to the water</p>
-      <h2>One evening. A market <em>and</em> a concert.</h2>
-      <p class="lede">Shop for dinner, grab a bite from a food truck, then pull up a chair for live music as the sun sets over the lake.</p>
+      <p class="eyebrow">Two reasons to come down to the water</p>
+      <h2>A market <span class="amp">&amp;</span> a concert,<br><em>every Friday.</em></h2>
     </div>
-    <div class="pillars">
-      <div class="pillar market">
-        <div class="icon" aria-hidden="true">🥕</div>
-        <h3>The Farmers Market</h3>
-        <p>A producer-focused market where you buy straight from the people who grow, raise, bake and make it.</p>
-        <ul>
-          <li>Seasonal produce, meats and eggs</li>
-          <li>Baked goods, preserves and prepared food</li>
-          <li>Local art, crafts and handmade goods</li>
-          <li>Food trucks, drinks and the Dockside Cafe</li>
+
+    <div class="feature">
+      {% include photo.html slot="market" class="arch feature-media" %}
+      <div class="feature-copy">
+        <p class="kicker kicker-clay">The Farmers Market</p>
+        <h3>Meet the people who grow it, bake it and make it.</h3>
+        <p>A producer-focused market where you buy straight from local farms and makers. Pick up tomorrow's breakfast, tonight's dinner and something handmade for someone you love.</p>
+        <ul class="ticks">
+          <li>{% include icon.html name="check" %}Seasonal produce, meats and eggs</li>
+          <li>{% include icon.html name="check" %}Baked goods, preserves and prepared food</li>
+          <li>{% include icon.html name="check" %}Local art, crafts and handmade goods</li>
+          <li>{% include icon.html name="check" %}Food trucks, drinks and the Dockside Cafe</li>
         </ul>
-        <div class="btn-row"><a class="btn btn-outline" href="{{ '/vendors' | relative_url }}">Meet the vendors</a> <a class="btn btn-outline" href="{{ '/about' | relative_url }}">Market info</a></div>
+        <div class="btn-row"><a class="btn btn-primary" href="{{ '/vendors' | relative_url }}">Meet the vendors</a><a class="btn btn-link" href="{{ '/about' | relative_url }}">Plan your visit {% include icon.html name="arrow" %}</a></div>
       </div>
-      <div class="pillar music">
-        <div class="icon" aria-hidden="true">🎸</div>
-        <h3>The Summer Concert Series</h3>
-        <p>Twelve Fridays, twelve free shows on our lakeside stage. Folk, bluegrass, blues, rock and more from across the North Country.</p>
-        <ul>
-          <li>Live music 5 to 8 PM every market night</li>
-          <li>Covered lakeside stage at the marina</li>
-          <li>Bring a chair or blanket</li>
-          <li>Family friendly, and dogs welcome on a leash</li>
+    </div>
+
+    <div class="feature feature-flip">
+      {% include photo.html slot="stage" class="arch feature-media" %}
+      <div class="feature-copy">
+        <p class="kicker kicker-lake">The Summer Concert Series</p>
+        <h3>{{ site.data.season.size }} Fridays. {{ site.data.season.size }} free shows. One lakeside stage.</h3>
+        <p>Live music runs the whole market, 5 to 8 PM, on the covered stage at the marina. Folk, bluegrass, blues, rock and more from across the North Country. Bring a chair, find your spot, and let the evening happen.</p>
+        <ul class="ticks">
+          <li>{% include icon.html name="check" %}Free live music every market night</li>
+          <li>{% include icon.html name="check" %}Covered stage right on the water</li>
+          <li>{% include icon.html name="check" %}Family friendly, leashed dogs welcome</li>
         </ul>
-        <div class="btn-row"><a class="btn btn-outline" href="{{ '/concerts' | relative_url }}">See the lineup</a> <a class="btn btn-outline" href="{{ '/band-sign-up' | relative_url }}">Play the market</a></div>
+        <div class="btn-row"><a class="btn btn-navy" href="{{ '/concerts' | relative_url }}">See the lineup</a><a class="btn btn-link" href="{{ '/band-sign-up' | relative_url }}">Bands: play a Friday {% include icon.html name="arrow" %}</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="alt">
+<section class="evening">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Special events</p>
-      <h2>More than a market</h2>
-      <p class="lede">Some Fridays come with a little something extra.</p>
+      <p class="eyebrow">How a market Friday goes</p>
+      <h2>Your evening on the waterfront</h2>
     </div>
-    <div class="cards five">
+    <ol class="timeline">
+      <li><span class="t-time">5:00</span><strong>Market opens, band starts</strong><span>Tents go up along the marina and the first notes drift over the lake.</span></li>
+      <li><span class="t-time">Shop</span><strong>Fill your bag</strong><span>Produce, meat, eggs, bread and treats, straight from the people who made them.</span></li>
+      <li><span class="t-time">Eat</span><strong>Dinner by the water</strong><span>Food trucks, drinks and the Dockside Cafe. No cooking tonight.</span></li>
+      <li><span class="t-time">Relax</span><strong>Pull up a chair</strong><span>Golden hour, live music, neighbors and boats drifting by.</span></li>
+      <li><span class="t-time">8:00</span><strong>Until next Friday</strong><span>Check the calendar to see who's playing next week.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="events-home">
+  <div class="wrap">
+    <div class="section-head section-head-row">
+      <div>
+        <p class="eyebrow">Special events</p>
+        <h2>Some Fridays come with a little extra</h2>
+      </div>
+      <a class="btn btn-outline" href="{{ '/events' | relative_url }}">All events</a>
+    </div>
+    <div class="event-grid">
       {% for ev in site.data.events %}
-      <a class="card" href="{{ '/events' | relative_url }}#{{ ev.id }}">
-        <div class="emoji" aria-hidden="true">{{ ev.icon }}</div>
-        {% if ev.dates_tba %}<span class="tag tba">Dates coming soon</span>{% else %}{% for f in site.data.season %}{% if f.events contains ev.id %}<span class="tag">{{ f.date | date: '%B %-d' }}</span>{% endif %}{% endfor %}{% endif %}
-        <h3>{{ ev.name }}</h3>
-        <p>{{ ev.summary }}</p>
+      {%- case ev.type -%}{%- when 'car-show' -%}{%- assign ic = 'car' -%}{%- when 'food' -%}{%- assign ic = 'flame' -%}{%- when 'community' -%}{%- assign ic = 'heart' -%}{%- else -%}{%- assign ic = 'sparkle' -%}{%- endcase -%}
+      <a class="event-card type-{{ ev.type }}" href="{{ '/events' | relative_url }}#{{ ev.id }}">
+        <span class="event-icon">{% include icon.html name=ic %}</span>
+        {% assign evdates = '' %}{% for f in site.data.season %}{% if f.events contains ev.id %}{% capture evdates %}{{ evdates }}{% if evdates != '' %}, {% endif %}{{ f.date | date: '%b %-d' }}{% endcapture %}{% endif %}{% endfor %}
+        <span class="event-when">{% if evdates != '' %}Friday, {{ evdates }}{% else %}Dates coming soon{% endif %}</span>
+        <strong>{{ ev.name }}</strong>
+        <span class="event-sum">{{ ev.summary }}</span>
       </a>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section>
+<section class="coming">
   <div class="wrap split">
     <div>
       <p class="eyebrow">Coming up</p>
       <h2>On the waterfront soon</h2>
       <div class="upcoming" data-upcoming="4"></div>
-      <p style="margin-top:1.4rem"><a class="btn btn-primary" href="{{ '/calendar' | relative_url }}">Full season calendar</a></p>
+      <div class="btn-row" style="margin-top:1.6rem">
+        <a class="btn btn-primary" href="{{ '/calendar' | relative_url }}">Full season calendar</a>
+        <a class="btn btn-outline" href="{{ '/calendar.ics' | relative_url }}">Add to my calendar</a>
+      </div>
     </div>
-    <div class="info-box">
+    <aside class="visit-card">
       <h3>Plan your visit</h3>
-      <dl>
-        <div><dt>When</dt><dd>Fridays, {{ site.season.hours }}<br>{{ site.season.first_friday_label }} – {{ site.season.last_friday_label }}, {{ site.season.year }}</dd></div>
-        <div><dt>Where</dt><dd>{{ site.location.name }}<br>{{ site.location.street }}, {{ site.location.city }}, {{ site.location.state }} {{ site.location.zip }}</dd></div>
-        <div><dt>Cost</dt><dd>Free to attend.</dd></div>
-        <div><dt>Dogs</dt><dd>Welcome on a short leash. <a href="{{ '/dog-policy' | relative_url }}">Read the dog policy</a></dd></div>
+      <dl class="facts">
+        <div>{% include icon.html name="clock" %}<dt>When</dt><dd>Fridays, {{ site.season.hours }}<br>{{ site.season.first_friday_label }} – {{ site.season.last_friday_label }}, {{ site.season.year }}</dd></div>
+        <div>{% include icon.html name="pin" %}<dt>Where</dt><dd>{{ site.location.name }}<br>{{ site.location.street }}, {{ site.location.city }}, {{ site.location.state }} {{ site.location.zip }}</dd></div>
+        <div>{% include icon.html name="ticket" %}<dt>Cost</dt><dd>Free to attend</dd></div>
+        <div>{% include icon.html name="chair" %}<dt>Bring</dt><dd>A lawn chair or blanket, and an appetite</dd></div>
+        <div>{% include icon.html name="dog" %}<dt>Dogs</dt><dd>Welcome on a short leash. <a href="{{ '/dog-policy' | relative_url }}">Dog policy</a></dd></div>
       </dl>
-      <p style="margin:1.4rem 0 0"><a class="btn btn-outline" href="{{ site.location.maps_url }}" rel="noopener">Directions</a></p>
+      <a class="btn btn-navy btn-block" href="{{ site.location.maps_url }}" rel="noopener">Get directions</a>
+    </aside>
+  </div>
+</section>
+
+<section class="gallery-sec">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Summer in Port Henry</p>
+      <h2>Come for dinner. Stay for the sunset.</h2>
+    </div>
+    <div class="gallery">
+      {% include photo.html slot="sunset" class="g-a" %}
+      {% include photo.html slot="produce" class="g-b" %}
+      {% include photo.html slot="crowd" class="g-c" %}
+      {% include photo.html slot="car_show" class="g-d" %}
+    </div>
+    {% assign quotes = site.data.testimonials | where: 'audience', 'shopper' %}
+    {% if quotes.size > 0 %}
+    <div class="quotes">
+      {% for q in quotes limit: 3 %}<figure class="quote"><blockquote>“{{ q.quote }}”</blockquote><figcaption><strong>{{ q.name }}</strong>{% if q.role %}, {{ q.role }}{% endif %}</figcaption></figure>{% endfor %}
+    </div>
+    {% endif %}
+    <p class="follow">Follow along for lineup news and market-night photos:
+      {% for s in site.social %}<a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+    </p>
+  </div>
+</section>
+
+<section class="join">
+  <div class="wrap">
+    <div class="section-head on-dark">
+      <p class="eyebrow">Get involved</p>
+      <h2>Help make Friday nights happen</h2>
+      <p class="lede">The market is run 100% by volunteers, powered by local growers, makers and musicians. There's a place for you.</p>
+    </div>
+    <div class="join-grid">
+      <a class="join-card" href="{{ '/vendor' | relative_url }}">{% include icon.html name="basket" %}<strong>Sell at the market</strong><span>Weekly or full-season spots for farms, food producers and makers.</span><em>Vendor info</em></a>
+      <a class="join-card" href="{{ '/band-sign-up' | relative_url }}">{% include icon.html name="guitar" %}<strong>Play a Friday</strong><span>Paid evening slots on our lakeside stage. Full bands preferred.</span><em>Apply to play</em></a>
+      <a class="join-card" href="{{ '/volunteer' | relative_url }}">{% include icon.html name="hands" %}<strong>Volunteer</strong><span>Setup, the info table, events, photos and social media.</span><em>Join the crew</em></a>
+      <a class="join-card" href="mailto:{{ site.contact_email }}?subject=Sponsoring%20the%20Port%20Henry%20Market">{% include icon.html name="heart" %}<strong>Sponsor a concert</strong><span>Local businesses help keep the music free. Put your name on a Friday.</span><em>Get in touch</em></a>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Get involved</p>
-      <h2>Be part of the market</h2>
-    </div>
-    <div class="cards">
-      <a class="card" href="{{ '/vendor' | relative_url }}"><div class="emoji" aria-hidden="true">🧺</div><h3>Become a vendor</h3><p>Farmers, makers and food producers: apply for a weekly or full-season spot.</p><span class="more">Vendor info →</span></a>
-      <a class="card" href="{{ '/band-sign-up' | relative_url }}"><div class="emoji" aria-hidden="true">🎤</div><h3>Play a Friday</h3><p>Bands and musicians: {{ site.season.year }} applications for the concert series are open.</p><span class="more">Musician sign up →</span></a>
-      <a class="card" href="{{ '/volunteer' | relative_url }}"><div class="emoji" aria-hidden="true">🙌</div><h3>Volunteer</h3><p>The market is run 100% by volunteers. Lend a hand with setup, marketing or event nights.</p><span class="more">Join the crew →</span></a>
-      <a class="card" href="mailto:{{ site.contact_email }}?subject=Sponsoring%20the%20Port%20Henry%20Market"><div class="emoji" aria-hidden="true">🤝</div><h3>Sponsor a night</h3><p>Local businesses help keep the music free. Ask us about sponsoring a Friday concert.</p><span class="more">Get in touch →</span></a>
-    </div>
-  </div>
-</section>
+{% include partners.html %}

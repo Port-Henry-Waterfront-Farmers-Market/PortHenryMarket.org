@@ -1,8 +1,22 @@
 <footer class="site-footer">
+  {% unless page.hide_footer_cta %}
+  <div class="footer-top">
+    <div class="wrap footer-cta">
+      <div>
+        <p class="kicker">See you on the waterfront</p>
+        <p class="footer-big">Fridays, {{ site.season.hours | replace: ':00', '' }}<br><span>{{ site.season.first_friday_label }} – {{ site.season.last_friday_label }}, {{ site.season.year }}</span></p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="{{ '/calendar' | relative_url }}">See the calendar</a>
+        <a class="btn btn-ghost" href="{{ '/calendar.ics' | relative_url }}">Add all Fridays to my calendar</a>
+      </div>
+    </div>
+  </div>
+  {% endunless %}
   <div class="wrap footer-grid">
-    <div>
-      <img class="footer-logo" src="{{ '/assets/img/logo-light.png' | relative_url }}" alt="Port Henry Waterfront Farmers Market logo" loading="lazy">
-      <p>A producer-focused farm and makers market with a free Summer Concert Series. Fridays, {{ site.season.hours }}, Father's Day weekend through Labor Day weekend.</p>
+    <div class="footer-about">
+      <img class="footer-logo" src="{{ '/assets/img/logo-light.png' | relative_url }}" alt="Port Henry Waterfront Farmers Market" width="150" height="169" loading="lazy">
+      <p>A producer-focused farm and makers market with a free Summer Concert Series, on the shore of Lake Champlain. Run 100% by volunteers.</p>
       <ul class="social">
         {% for s in site.social %}<li><a href="{{ s.url }}" rel="noopener">{{ s.name }}</a></li>{% endfor %}
         <li><a href="mailto:{{ site.contact_email }}">Email us</a></li>
@@ -12,29 +26,32 @@
       <p class="footer-head">Visit</p>
       <p>{{ site.location.name }}<br>{{ site.location.street }}<br>{{ site.location.city }}, {{ site.location.state }} {{ site.location.zip }}</p>
       <p><a href="{{ site.location.maps_url }}" rel="noopener">Get directions</a></p>
-    </div>
-    <div>
-      <p class="footer-head">Explore</p>
       <ul class="footer-links">
-        <li><a href="{{ '/calendar' | relative_url }}">Season calendar</a></li>
-        <li><a href="{{ '/concerts' | relative_url }}">Summer Concert Series</a></li>
-        <li><a href="{{ '/events' | relative_url }}">Special events</a></li>
-        <li><a href="{{ '/vendor' | relative_url }}">Become a vendor</a></li>
-        <li><a href="{{ '/band-sign-up' | relative_url }}">Musician sign up</a></li>
-        <li><a href="{{ '/volunteer' | relative_url }}">Volunteer</a></li>
+        <li><a href="{{ '/about' | relative_url }}">Plan your visit</a></li>
         <li><a href="{{ '/dog-policy' | relative_url }}">Dog policy</a></li>
       </ul>
     </div>
     <div>
-      <p class="footer-head">Presented by</p>
+      <p class="footer-head">What's on</p>
       <ul class="footer-links">
-        <li><a href="{{ site.links.chamber }}" rel="noopener">Moriah Chamber of Commerce</a></li>
-        <li><a href="{{ site.links.town }}" rel="noopener">Town of Moriah</a></li>
-        <li><a href="{{ site.links.marina }}" rel="noopener">Bridgeview Harbour Marina</a></li>
+        <li><a href="{{ '/calendar' | relative_url }}">Season calendar</a></li>
+        <li><a href="{{ '/concerts' | relative_url }}">Summer Concert Series</a></li>
+        <li><a href="{{ '/events' | relative_url }}">Special events</a></li>
+        <li><a href="{{ '/vendors' | relative_url }}">Meet the vendors</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-head">Get involved</p>
+      <ul class="footer-links">
+        <li><a href="{{ '/vendor' | relative_url }}">Sell at the market</a></li>
+        <li><a href="{{ '/band-sign-up' | relative_url }}">Play a Friday</a></li>
+        <li><a href="{{ '/volunteer' | relative_url }}">Volunteer</a></li>
+        <li><a href="mailto:{{ site.contact_email }}?subject=Sponsoring%20the%20Port%20Henry%20Market">Sponsor a concert</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap footer-base">
-    <p>© {{ site.season.year }} Port Henry Waterfront Farmers' Market · Port Henry, New York on Lake Champlain · Run 100% by volunteers</p>
+    <p>Presented by the <a href="{{ site.links.chamber }}" rel="noopener">Moriah Chamber of Commerce</a> with the <a href="{{ site.links.town }}" rel="noopener">Town of Moriah</a>, hosted by <a href="{{ site.links.marina }}" rel="noopener">{{ site.location.name }}</a>.</p>
+    <p>© {{ site.season.year }} Port Henry Waterfront Farmers' Market · Port Henry, New York</p>
   </div>
 </footer>
