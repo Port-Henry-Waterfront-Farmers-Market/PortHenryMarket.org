@@ -4,7 +4,8 @@ title: Farmers Market + Summer Concert Series on Lake Champlain
 slug: home
 ---
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+   <div>
     <p class="eyebrow">Fridays · {{ site.season.hours }} · {{ site.season.year }} Season</p>
     <h1>Fresh food, live music &amp; <em>Lake Champlain</em> sunsets.</h1>
     <p class="lede">The Port Henry Waterfront Farmers' Market and Summer Concert Series. Local farmers and makers, food trucks, and a free concert on the waterfront every Friday evening, all summer long.</p>
@@ -17,6 +18,8 @@ slug: home
       <a class="btn btn-primary" href="/calendar">See the {{ site.season.year }} calendar</a>
       <a class="btn btn-ghost" href="{{ site.location.maps_url }}" rel="noopener">Get directions</a>
     </div>
+   </div>
+   <img class="hero-logo" src="{{ '/assets/img/logo-light.png' | relative_url }}" alt="Port Henry Waterfront Farmers Market logo">
   </div>
   {% include wave.html %}
 </section>
