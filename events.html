@@ -1,0 +1,32 @@
+---
+layout: page
+title: Special Events
+permalink: /events
+hero_class: events
+eyebrow: "2027 Season"
+lede: Car shows, cook-offs and holiday celebrations, all happening alongside the market and the music.
+description: Special events at the Port Henry Waterfront Farmers' Market, including car shows, the Michigan Sauce Cook-Off and holiday weekend celebrations.
+---
+<section>
+  <div class="wrap">
+    <div class="cards">
+      {% for ev in site.data.events %}
+      <article class="card" id="{{ ev.id }}">
+        <div class="emoji" aria-hidden="true">{{ ev.icon }}</div>
+        {% assign evdates = '' %}
+        {% for f in site.data.season %}{% if f.events contains ev.id %}{% capture evdates %}{{ evdates }}{% if evdates != '' %}, {% endif %}{{ f.date | date: '%B %-d' }}{% endcapture %}{% endif %}{% endfor %}
+        {% if evdates != '' %}<span class="tag">Friday, {{ evdates }}</span>{% else %}<span class="tag tba">Dates coming soon</span>{% endif %}
+        <h3>{{ ev.name }}</h3>
+        <p>{{ ev.summary }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="cta-band" style="margin-top:3rem">
+      <div>
+        <h2>Have an idea for a market night?</h2>
+        <p>Clubs, nonprofits and local businesses are welcome to propose an event or demo at the market.</p>
+      </div>
+      <a class="btn btn-light" href="mailto:{{ site.contact_email }}?subject=Event%20idea%20for%20the%20market">Pitch an event</a>
+    </div>
+  </div>
+</section>

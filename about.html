@@ -1,0 +1,36 @@
+---
+layout: page
+title: About the Market
+permalink: /about
+hero_class: market
+eyebrow: Fridays · Father's Day to Labor Day
+lede: An open-air, producer-focused evening market on the shore of Lake Champlain.
+description: About the Port Henry Waterfront Farmers' Market. Dates, hours, location and how the market works.
+---
+<section>
+  <div class="wrap split">
+    <div class="prose">
+      <h2>Local food, right on the lake</h2>
+      <p>The Port Henry Waterfront Farmers' Market is an open-air seasonal market held every Friday evening from Father's Day weekend through Labor Day weekend at <a href="{{ site.links.marina }}" rel="noopener">{{ site.location.name }}</a> in Port Henry, New York.</p>
+      <p>We connect our community with local producers, promote sustainable local agriculture, and give small farms and makers a place to grow. Every week brings a free concert from our <a href="/concerts">Summer Concert Series</a>, and some weeks bring <a href="/events">special events</a> like car shows and cook-offs.</p>
+      <p>The market is presented by the <a href="{{ site.links.chamber }}" rel="noopener">Moriah Chamber of Commerce</a> in partnership with the <a href="{{ site.links.town }}" rel="noopener">Town of Moriah</a>, hosted by {{ site.location.name }}, and run entirely by volunteers.</p>
+      <h3>Where to find us</h3>
+      <p>A map of the market layout is available <a href="{{ site.location.layout_map_url }}" rel="noopener">here</a>.</p>
+    </div>
+    <div class="info-box">
+      <h3>{{ site.season.year }} Season</h3>
+      <dl>
+        <div><dt>Days</dt><dd>Every Friday, {{ site.season.first_friday_label }} – {{ site.season.last_friday_label }}</dd></div>
+        <div><dt>Hours</dt><dd>{{ site.season.hours }}</dd></div>
+        <div><dt>Location</dt><dd>{{ site.location.name }}<br>{{ site.location.street }}<br>{{ site.location.city }}, {{ site.location.state }} {{ site.location.zip }}</dd></div>
+        <div><dt>Contact</dt><dd><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></dd></div>
+      </dl>
+      <p style="margin:1.4rem 0 0" class="btn-row"><a class="btn btn-primary" href="{{ site.location.maps_url }}" rel="noopener">Directions</a><a class="btn btn-outline" href="/calendar">Calendar</a></p>
+    </div>
+  </div>
+</section>
+<section class="alt">
+  <div class="wrap">
+    <iframe class="map-frame" src="{{ site.location.embed_url }}" title="Map of the Port Henry Waterfront Farmers' Market" loading="lazy"></iframe>
+  </div>
+</section>

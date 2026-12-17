@@ -1,0 +1,17 @@
+<script type="application/ld+json">
+[
+{% for f in site.data.season %}{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Port Henry Waterfront Farmers' Market{% if f.band != '' %} with {{ f.band | escape }}{% endif %}",
+  "startDate": "{{ f.date | date: '%Y-%m-%d' }}T17:00:00-04:00",
+  "endDate": "{{ f.date | date: '%Y-%m-%d' }}T20:00:00-04:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "isAccessibleForFree": true,
+  "location": {"@type": "Place", "name": "{{ site.location.name }}", "address": {"@type": "PostalAddress", "streetAddress": "{{ site.location.street }}", "addressLocality": "{{ site.location.city }}", "addressRegion": "{{ site.location.state }}", "postalCode": "{{ site.location.zip }}", "addressCountry": "US"}},
+  "organizer": {"@type": "Organization", "name": "Moriah Chamber of Commerce", "url": "{{ site.links.chamber }}"}
+}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]
+</script>

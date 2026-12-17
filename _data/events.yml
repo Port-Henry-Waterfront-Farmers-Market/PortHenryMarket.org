@@ -1,0 +1,31 @@
+# Special events. Link an event to a Friday by adding its id to that
+# Friday's "events" list in _data/season.yml.
+#   type: one of  holiday | car-show | food | community
+#   dates_tba: true if the event is returning but its Fridays aren't set yet
+- id: fathers-day
+  name: Father's Day Weekend Opener
+  type: holiday
+  icon: "🎉"
+  summary: Opening night of the season. Bring Dad down to the waterfront for dinner, shopping and live music.
+- id: independence-day
+  name: Independence Day Weekend
+  type: holiday
+  icon: "🎆"
+  summary: A red, white and blue evening on the lake to kick off the Fourth of July weekend.
+- id: car-show
+  name: Car Show with the Moriah Miners
+  type: car-show
+  icon: "🚗"
+  dates_tba: true
+  summary: Classic cars, hot rods and trucks line the marina, hosted with the Moriah Miners. Several Fridays each summer.
+- id: michigan-sauce
+  name: Michigan Sauce Cook-Off
+  type: food
+  icon: "🌭"
+  dates_tba: true
+  summary: The North Country's favorite hot dog sauce goes head to head. Taste, vote, and crown this year's champion.
+- id: labor-day-kickoff
+  name: Labor Day Weekend Kickoff
+  type: holiday
+  icon: "🌅"
+  summary: The season finale. Celebrate the last Friday of summer with one more sunset show on Lake Champlain.

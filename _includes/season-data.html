@@ -1,0 +1,18 @@
+<script>
+window.SEASON = {
+  year: {{ site.season.year }},
+  published: {{ site.season.schedule_published }},
+  hours: {{ site.season.hours | jsonify }},
+  fridays: [
+    {% for f in site.data.season %}{
+      "date": "{{ f.date | date: '%Y-%m-%d' }}",
+      "band": {{ f.band | default: '' | jsonify }},
+      "band_url": {{ f.band_url | default: '' | jsonify }},
+      "genre": {{ f.genre | default: '' | jsonify }},
+      "note": {{ f.note | default: '' | jsonify }},
+      "events": [{% for eid in f.events %}{% assign ev = site.data.events | where: 'id', eid | first %}{% if ev %}{"id": {{ ev.id | jsonify }}, "name": {{ ev.name | jsonify }}, "icon": {{ ev.icon | jsonify }}, "type": {{ ev.type | jsonify }}}{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}]
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+};
+</script>
